@@ -55,9 +55,13 @@ document.addEventListener('DOMContentLoaded', async () => {
     const articlesWrapper  = document.getElementById('articles-wrapper');
     const categoryFilters  = document.getElementById('category-filters');
     const noResults        = document.getElementById('no-results');
+    const loadMoreWrapper  = document.getElementById('load-more-wrapper');
+    const loadMoreBtn      = document.getElementById('load-more-btn');
+    const ARTICLES_PAGE_SIZE = 6;
     let   activeFilter     = 'all';
     let   allArticles      = [];
     let   catMap           = {};
+    let   visibleCount     = ARTICLES_PAGE_SIZE;
 
     // ── LÓGICA DE SCROLL DE CATEGORÍAS ────────────────
     const btnScrollLeft  = document.getElementById('btn-scroll-left');
@@ -109,11 +113,14 @@ document.addEventListener('DOMContentLoaded', async () => {
         `;
     }
 
-    // Renderiza las cards según el filtro activo
+    // Renderiza las cards según el filtro activo, respetando el paginado
     function renderArticles() {
         const filtered = activeFilter === 'all'
             ? allArticles
             : allArticles.filter(a => a.category === activeFilter);
+
+        const toShow    = filtered.slice(0, visibleCount);
+        const remaining = filtered.length - toShow.length;
 
         articlesWrapper.innerHTML = '';
 
@@ -121,8 +128,24 @@ document.addEventListener('DOMContentLoaded', async () => {
             noResults.classList.remove('hidden');
         } else {
             noResults.classList.add('hidden');
-            filtered.forEach(a => { articlesWrapper.innerHTML += buildCardHTML(a); });
+            toShow.forEach(a => { articlesWrapper.innerHTML += buildCardHTML(a); });
         }
+
+        if (remaining > 0) {
+            loadMoreBtn.textContent = `Ver más artículos`;
+            loadMoreWrapper.classList.remove('hidden');
+            loadMoreWrapper.classList.add('flex');
+        } else {
+            loadMoreWrapper.classList.add('hidden');
+            loadMoreWrapper.classList.remove('flex');
+        }
+    }
+
+    if (loadMoreBtn) {
+        loadMoreBtn.addEventListener('click', () => {
+            visibleCount += ARTICLES_PAGE_SIZE;
+            renderArticles();
+        });
     }
 
     // Construye los botones de filtro
@@ -154,6 +177,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             const btn = e.target.closest('.filter-btn');
             if (!btn) return;
             activeFilter = btn.dataset.cat;
+            visibleCount = ARTICLES_PAGE_SIZE;
 
             // Resetear estilos
             categoryFilters.querySelectorAll('.filter-btn').forEach(b => {
