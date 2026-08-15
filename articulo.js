@@ -252,6 +252,140 @@ function setupShareButton() {
     });
 }
 
+// -----------------------------------------------------------------------
+// PAGINADO EN PARTES
+// El contenido largo se divide en partes. Cada parte se lee con scroll
+// normal de la página; al llegar al final aparece "Página X de Y" con un
+// botón "Siguiente" que carga la continuación (sin cuadros ni scroll interno).
+// -----------------------------------------------------------------------
+let readerPages = [];       // array de arrays de nodos DOM (una entrada por página)
+let readerCurrentIndex = 0;
+
+// Alto aproximado de lectura por parte (un poco más que una pantalla completa)
+function getReaderTargetHeight() {
+    return Math.max(700, Math.min(1600, Math.round(window.innerHeight * 1.2)));
+}
+
+function waitForImages(container) {
+    const imgs = Array.from(container.querySelectorAll('img'));
+    return Promise.all(imgs.map(img => {
+        if (img.complete) return Promise.resolve();
+        return new Promise(resolve => {
+            img.addEventListener('load', resolve, { once: true });
+            img.addEventListener('error', resolve, { once: true });
+        });
+    }));
+}
+
+// Agrupa los nodos hijos del contenedor (ya insertados y medibles en el DOM)
+// en bloques que no superen el alto objetivo, sin romper ninguna etiqueta.
+function groupNodesIntoPages(sourceNodes) {
+    const targetHeight = getReaderTargetHeight();
+
+    const measured = sourceNodes.map(n => {
+        if (n.nodeType !== 1) return 0;
+        const rect = n.getBoundingClientRect();
+        const cs = getComputedStyle(n);
+        return rect.height + parseFloat(cs.marginTop || 0) + parseFloat(cs.marginBottom || 0);
+    });
+
+    const pages = [];
+    let current = [];
+    let currentHeight = 0;
+    sourceNodes.forEach((node, i) => {
+        const isWhitespace = node.nodeType === 3 && !node.textContent.trim();
+        if (isWhitespace) { current.push(node); return; }
+        const h = measured[i];
+        if (current.length > 0 && currentHeight + h > targetHeight) {
+            pages.push(current);
+            current = [];
+            currentHeight = 0;
+        }
+        current.push(node);
+        currentHeight += h;
+    });
+    if (current.length > 0) pages.push(current);
+    return pages.length ? pages : [sourceNodes];
+}
+
+function renderReaderPage(idx) {
+    const container = document.getElementById('article-content');
+    const controls  = document.getElementById('reader-controls');
+    const pageLabel = document.getElementById('reader-page-label');
+    const prevBtn   = document.getElementById('reader-prev');
+    const nextBtn   = document.getElementById('reader-next');
+
+    readerCurrentIndex = Math.max(0, Math.min(readerPages.length - 1, idx));
+    container.innerHTML = '';
+    readerPages[readerCurrentIndex].forEach(n => container.appendChild(n));
+
+    if (readerPages.length <= 1) {
+        controls.classList.add('hidden');
+        controls.classList.remove('flex');
+        return;
+    }
+
+    controls.classList.remove('hidden');
+    controls.classList.add('flex');
+    pageLabel.textContent = `Página ${readerCurrentIndex + 1} de ${readerPages.length}`;
+    prevBtn.classList.toggle('invisible', readerCurrentIndex === 0);
+
+    const isLast = readerCurrentIndex === readerPages.length - 1;
+    nextBtn.textContent = isLast ? 'Fin del artículo' : 'Siguiente →';
+    nextBtn.disabled = isLast;
+}
+
+function goToReaderPage(idx) {
+    renderReaderPage(idx);
+    // Esperamos dos frames para que el navegador termine de acomodar el
+    // nuevo contenido (layout + paint) antes de medir dónde hacer scroll.
+    // Así evitamos que el scroll "smooth" arranque con una medición vieja
+    // y termine mostrando el texto corrido hacia abajo.
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+            const el = document.getElementById('article-content');
+            if (!el) return;
+            const targetTop = el.getBoundingClientRect().top + window.scrollY - 16;
+            window.scrollTo({ top: Math.max(targetTop, 0), behavior: 'smooth' });
+        });
+    });
+}
+
+function paginateReader() {
+    const container = document.getElementById('article-content');
+    const prevBtn    = document.getElementById('reader-prev');
+    const nextBtn    = document.getElementById('reader-next');
+    if (!container) return;
+
+    const sourceNodes = Array.from(container.childNodes);
+    const hasContent = sourceNodes.some(n => n.nodeType === 1 || (n.nodeType === 3 && n.textContent.trim()));
+    if (!hasContent) return;
+
+    readerPages = groupNodesIntoPages(sourceNodes);
+    readerCurrentIndex = 0;
+    renderReaderPage(0);
+
+    prevBtn.onclick = () => goToReaderPage(readerCurrentIndex - 1);
+    nextBtn.onclick = () => goToReaderPage(readerCurrentIndex + 1);
+}
+
+// Si cambia el tamaño de la ventana, volvemos a medir y agrupar
+// (usamos los nodos ya generados en readerPages, no se pierde contenido)
+let reflowTimeout;
+window.addEventListener('resize', () => {
+    clearTimeout(reflowTimeout);
+    reflowTimeout = setTimeout(() => {
+        if (!readerPages.length) return;
+        const container = document.getElementById('article-content');
+        if (!container) return;
+        const allNodes = readerPages.flat();
+        container.innerHTML = '';
+        allNodes.forEach(n => container.appendChild(n));
+        readerPages = groupNodesIntoPages(allNodes);
+        renderReaderPage(0);
+    }, 300);
+});
+
 document.addEventListener('DOMContentLoaded', async () => {
     const urlParams       = new URLSearchParams(window.location.search);
     const slugParam       = urlParams.get('slug');
@@ -350,6 +484,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
 
         showContent();
+        await waitForImages(contentContainer);
+        paginateReader();
         await loadComments(articleId);
         setupCommentForm(articleId);
         setupShareButton();
