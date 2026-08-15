@@ -75,6 +75,24 @@
             -ms-overflow-style: none;
             scrollbar-width: none;
         }
+
+        /* SKELETON LOADER (cards de artículos) */
+        @keyframes shimmer {
+            0%   { background-position: -400px 0; }
+            100% { background-position: 400px 0; }
+        }
+        .skeleton-shimmer {
+            background-image: linear-gradient(90deg, #f1f5f4 25%, #e2e8e6 37%, #f1f5f4 63%);
+            background-size: 800px 100%;
+            animation: shimmer 1.6s ease-in-out infinite;
+        }
+        .skeleton-card {
+            animation: slideUp 0.4s ease both;
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
     </style>
 </head>
 <body class="bg-plm-green font-sans text-plm-dark antialiased px-2 md:px-4 py-4 md:py-8">
@@ -238,7 +256,30 @@
 
         <section class="p-6 md:p-8 bg-white border-b border-plm-dark">
             <div id="articles-wrapper" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
-                <p class="text-sm text-gray-500 col-span-full text-center">Cargando artículos...</p>
+                <div class="skeleton-card h-full w-full flex flex-col border border-gray-200 rounded-xl p-3 md:p-6" style="animation-delay:0s">
+                    <div class="skeleton-shimmer w-full h-32 md:h-48 rounded-lg mb-3 md:mb-4"></div>
+                    <div class="skeleton-shimmer h-2.5 w-16 rounded-full mb-2 md:mb-3"></div>
+                    <div class="skeleton-shimmer h-4 md:h-6 w-4/5 rounded-md mb-2 md:mb-3"></div>
+                    <div class="skeleton-shimmer h-3 w-full rounded-md mb-1.5"></div>
+                    <div class="skeleton-shimmer h-3 w-2/3 rounded-md mb-3 md:mb-4"></div>
+                    <div class="skeleton-shimmer h-3 w-14 rounded-full mt-auto"></div>
+                </div>
+                <div class="skeleton-card h-full w-full flex flex-col border border-gray-200 rounded-xl p-3 md:p-6" style="animation-delay:0.08s">
+                    <div class="skeleton-shimmer w-full h-32 md:h-48 rounded-lg mb-3 md:mb-4"></div>
+                    <div class="skeleton-shimmer h-2.5 w-16 rounded-full mb-2 md:mb-3"></div>
+                    <div class="skeleton-shimmer h-4 md:h-6 w-4/5 rounded-md mb-2 md:mb-3"></div>
+                    <div class="skeleton-shimmer h-3 w-full rounded-md mb-1.5"></div>
+                    <div class="skeleton-shimmer h-3 w-2/3 rounded-md mb-3 md:mb-4"></div>
+                    <div class="skeleton-shimmer h-3 w-14 rounded-full mt-auto"></div>
+                </div>
+                <div class="skeleton-card h-full w-full flex flex-col border border-gray-200 rounded-xl p-3 md:p-6 hidden lg:flex" style="animation-delay:0.16s">
+                    <div class="skeleton-shimmer w-full h-32 md:h-48 rounded-lg mb-3 md:mb-4"></div>
+                    <div class="skeleton-shimmer h-2.5 w-16 rounded-full mb-2 md:mb-3"></div>
+                    <div class="skeleton-shimmer h-4 md:h-6 w-4/5 rounded-md mb-2 md:mb-3"></div>
+                    <div class="skeleton-shimmer h-3 w-full rounded-md mb-1.5"></div>
+                    <div class="skeleton-shimmer h-3 w-2/3 rounded-md mb-3 md:mb-4"></div>
+                    <div class="skeleton-shimmer h-3 w-14 rounded-full mt-auto"></div>
+                </div>
             </div>
             <p id="no-results" class="hidden text-sm text-gray-400 col-span-full text-center py-8">No hay artículos en esta categoría todavía.</p>
 
