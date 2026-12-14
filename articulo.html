@@ -1,69 +1,76 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Leyendo Artículo | polifonia</title>
+    <meta name="theme-color" content="#FAF9F6">
+    <meta name="description" content="Un artículo de polifonia.">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="polifonia">
+    <meta property="og:description" content="Un artículo de polifonia.">
     <link rel="icon" type="image/png" href="favicon-recreado-favicon.png">
-   <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,800;1,400;1,700&display=swap" rel="stylesheet">
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-LFG866CLPZ"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-LFG866CLPZ');
-</script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-LFG866CLPZ"></script>
     <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'plm-bg': '#f4f7f6',
-                        'plm-green': '#a8c292',
-                        'plm-pink': '#fcd5e3',
-                        'plm-blue': '#bde3df',
-                        'plm-dark': '#222222',
-                    },
-                    fontFamily: {
-                        'serif': ['"Playfair Display"', 'serif'],
-                        'sans': ['"Inter"', 'sans-serif'],
-                    },
-                }
-            }
-        }
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-LFG866CLPZ');
     </script>
+    <script src="tailwind-config.js"></script>
+    <link rel="stylesheet" href="styles.css">
+    <script src="layout.js"></script>
     <style>
-        .grid-bg {
-            background-image: 
-                linear-gradient(to right, #e2e8f0 1px, transparent 1px),
-                linear-gradient(to bottom, #e2e8f0 1px, transparent 1px);
-            background-size: 40px 40px;
+        ::selection { background: #fcd5e3; color: #222222; }
+
+        /* Fondo editorial con cuadrícula sutil y destellos pastel difusos */
+        .grid-bg.editorial-glow {
+            background-color: #FAF9F6;
+            background-image:
+                radial-gradient(640px circle at 10% 8%, rgba(252, 213, 227, 0.55), transparent 62%),
+                radial-gradient(580px circle at 90% 24%, rgba(189, 227, 223, 0.60), transparent 62%),
+                radial-gradient(520px circle at 15% 85%, rgba(168, 194, 146, 0.32), transparent 62%),
+                linear-gradient(to right, rgba(34, 34, 34, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(34, 34, 34, 0.04) 1px, transparent 1px);
+            background-size: auto, auto, auto, 40px 40px, 40px 40px;
+            background-attachment: fixed;
+        }
+
+        /* Tarjetas modulares Bento Glass */
+        .bento-card {
+            background-color: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(34, 34, 34, 0.09);
+            box-shadow: 0 12px 36px -12px rgba(34, 34, 34, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.92);
         }
 
         #article-content img {
             max-width: 100%;
             height: auto;
-            border-radius: 0.5rem;
+            border-radius: 1rem;
+            border: 1px solid rgba(34, 34, 34, 0.08);
             margin-top: 1.5rem;
             margin-bottom: 1.5rem;
             cursor: zoom-in;
-            transition: opacity 0.2s ease;
+            transition: transform 0.25s ease, opacity 0.2s ease;
         }
-        #article-content img:hover { opacity: 0.9; }
+        #article-content img:hover { opacity: 0.94; }
         
         #article-content iframe {
             width: 100%;
             aspect-ratio: 16 / 9;
             height: auto;
-            border-radius: 0.5rem;
-            border: none;
+            border-radius: 1rem;
+            border: 1px solid rgba(34, 34, 34, 0.1);
             margin-top: 1.5rem;
             margin-bottom: 1.5rem;
             background-color: #000;
-            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+            box-shadow: 0 10px 28px -8px rgba(34, 34, 34, 0.14);
         }
 
         /* LIGHTBOX */
@@ -72,20 +79,20 @@
             position: fixed;
             inset: 0;
             z-index: 9999;
-            background: rgba(0,0,0,0.92);
+            background: rgba(18, 18, 20, 0.90);
             align-items: center;
             justify-content: center;
             padding: 1rem;
-            backdrop-filter: blur(4px);
-            -webkit-backdrop-filter: blur(4px);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
         }
         #lightbox.active { display: flex; }
         #lightbox-img {
             max-width: 100%;
             max-height: 90vh;
             object-fit: contain;
-            border-radius: 0.5rem;
-            box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+            border-radius: 1rem;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
             animation: lb-in 0.25s ease;
         }
         @keyframes lb-in {
@@ -95,75 +102,97 @@
         #lightbox-close {
             position: fixed;
             top: 1rem; right: 1rem;
-            width: 36px; height: 36px;
+            width: 38px; height: 38px;
             border-radius: 50%;
-            background: rgba(255,255,255,0.12);
-            border: 1px solid rgba(255,255,255,0.2);
-            color: #fff; font-size: 18px;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            color: #fff; font-size: 16px;
             display: flex; align-items: center; justify-content: center;
             cursor: pointer; transition: background 0.2s; line-height: 1;
         }
-        #lightbox-close:hover { background: rgba(255,255,255,0.22); }
+        #lightbox-close:hover { background: rgba(255, 255, 255, 0.25); }
 
-        #article-image { cursor: zoom-in; transition: opacity 0.2s ease; }
-        #article-image:hover { opacity: 0.92; }
+        #article-image { cursor: zoom-in; transition: transform 0.5s ease, opacity 0.25s ease; }
+        #article-image:hover { opacity: 0.94; transform: scale(1.015); }
 
         /* COMENTARIOS */
         .comment-card {
-            border: 1px solid #e5e7eb;
-            border-radius: 0.75rem;
-            padding: 1rem 1.25rem;
-            background: #fff;
+            border: 1px solid rgba(34, 34, 34, 0.08);
+            border-radius: 1.25rem;
+            padding: 1.1rem 1.3rem;
+            background: rgba(255, 255, 255, 0.85);
+            box-shadow: 0 6px 20px -10px rgba(34, 34, 34, 0.06);
         }
         .comment-avatar {
-            width: 30px; height: 30px;
+            width: 32px; height: 32px;
             border-radius: 50%;
             background: #fcd5e3; color: #9b3d5e;
+            border: 1px solid rgba(34, 34, 34, 0.08);
             font-size: 10px; font-weight: 700;
             display: flex; align-items: center; justify-content: center;
             flex-shrink: 0; text-transform: uppercase;
         }
         .comment-input {
-            width: 100%; font-size: 0.8rem;
-            border: 1px solid #d1d5db; border-radius: 0.5rem;
-            padding: 0.5rem 0.75rem; background: #fff; color: #222;
+            width: 100%; font-size: 0.825rem;
+            border: 1px solid rgba(34, 34, 34, 0.12);
+            border-radius: 0.875rem;
+            padding: 0.65rem 0.9rem;
+            background: rgba(255, 255, 255, 0.92);
+            color: #222;
             box-sizing: border-box; outline: none;
-            font-family: 'Inter', sans-serif; transition: border-color 0.15s;
+            font-family: 'Inter', sans-serif;
+            transition: border-color 0.2s, box-shadow 0.2s;
         }
-        .comment-input:focus { border-color: #222222; }
-        textarea.comment-input { resize: none; height: 90px; }
+        .comment-input:focus {
+            border-color: rgba(34, 34, 34, 0.35);
+            box-shadow: 0 0 0 3px rgba(252, 213, 227, 0.45);
+        }
+        textarea.comment-input { resize: none; height: 96px; }
 
         /* SCROLL TO TOP */
         #scroll-to-top {
             position: fixed;
             bottom: 1.5rem; right: 1.5rem;
             z-index: 1000;
-            width: 40px; height: 40px;
-            background: #222222; color: #fff;
-            border: none; border-radius: 50%;
+            width: 42px; height: 42px;
+            background: rgba(34, 34, 34, 0.92);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
             display: flex; align-items: center; justify-content: center;
             cursor: pointer; opacity: 0; transform: translateY(12px);
             transition: opacity 0.25s ease, transform 0.25s ease, background 0.2s;
             pointer-events: none;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+            box-shadow: 0 10px 25px -6px rgba(34, 34, 34, 0.28);
         }
         #scroll-to-top.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
-        #scroll-to-top:hover { background: #444; }
+        #scroll-to-top:hover { background: #222; transform: translateY(-2px); }
         #scroll-to-top svg { width: 16px; height: 16px; }
 
         /* VER MÁS COMENTARIOS */
         #load-more-comments {
             display: none; width: 100%; text-align: center;
-            font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
-            text-transform: uppercase; color: #222; background: #fff;
-            border: 1px solid #222; border-radius: 0.5rem;
-            padding: 0.6rem 1.25rem; cursor: pointer;
-            transition: background 0.2s, color 0.2s; margin-top: 0.75rem;
+            font-size: 10px; font-weight: 700; letter-spacing: 0.12em;
+            text-transform: uppercase; color: #222;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(34, 34, 34, 0.14);
+            border-radius: 9999px;
+            padding: 0.7rem 1.25rem; cursor: pointer;
+            transition: all 0.2s ease; margin-top: 0.75rem;
         }
-        #load-more-comments:hover { background: #222; color: #fff; }
+        #load-more-comments:hover {
+            background: #222; color: #fff; border-color: #222;
+        }
+
+        #read-progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 70; background: #fcd5e3; box-shadow: 0 0 0 1px rgba(34,34,34,.08); transition: width .1s linear; }
+        .sr-only-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
     </style>
 </head>
-<body class="bg-plm-bg font-sans text-plm-dark antialiased px-2 md:px-4 py-4 md:py-8 grid-bg">
+<body class="bg-plm-bg font-sans text-plm-dark antialiased grid-bg editorial-glow min-h-screen">
+    <div id="read-progress" aria-hidden="true"></div>
+    <site-header active="blog"></site-header>
 
     <!-- SCROLL TO TOP -->
     <button id="scroll-to-top" aria-label="Volver al inicio" title="Volver al inicio">
@@ -177,128 +206,149 @@
         <img id="lightbox-img" src="" alt="Imagen ampliada">
     </div>
 
-    <div class="max-w-[800px] mx-auto bg-white border border-plm-dark shadow-2xl overflow-hidden mt-4 md:mt-10">
+    <div class="px-3 sm:px-5 py-6 md:py-10">
+    <div class="max-w-[820px] mx-auto space-y-4 md:space-y-5 pb-6">
         
-        <header class="flex items-center justify-between px-5 py-4 md:px-8 md:py-6 border-b border-plm-dark">
-            <!-- Botón regresar: siempre vuelve al index -->
-            <button id="back-btn" class="text-[10px] md:text-xs font-bold uppercase tracking-widest hover:text-plm-pink transition flex items-center gap-2">
-                ← <span>Regresar</span>
-            </button>
-            <div class="text-xl md:text-2xl font-serif font-bold tracking-tighter">polifonia.</div>
-        </header>
+        <!-- MÓDULO BENTO 0: BARRA SUPERIOR FLOTANTE -->
+        <nav aria-label="Ruta" class="flex flex-wrap items-center gap-2 text-[10px] md:text-xs font-bold uppercase tracking-widest text-gray-500 px-1">
+            <a href="index.html" class="hover:text-plm-dark transition">Inicio</a><span aria-hidden="true">/</span>
+            <a href="blog.html" class="hover:text-plm-dark transition">Blog</a>
+            <span id="crumb-sep" class="hidden" aria-hidden="true">/</span>
+            <a id="crumb-cat" href="blog.html" class="hidden hover:text-plm-dark transition"></a>
+        </nav>
 
-        <article class="p-5 sm:p-8 md:p-12 min-h-[500px] relative flex flex-col justify-center">
+        <main class="relative">
             
-            <div id="loader-container" class="absolute inset-0 flex flex-col items-center justify-center bg-white z-10">
+            <!-- ESTADO DE CARGA -->
+            <div id="loader-container" class="bento-card rounded-3xl min-h-[420px] flex flex-col items-center justify-center p-8 text-center">
                 <div class="font-serif text-4xl md:text-5xl font-bold tracking-tighter mb-4 animate-pulse">polifonia.</div>
                 <div class="flex items-center gap-3 text-[10px] md:text-xs font-bold tracking-[0.3em] uppercase text-gray-400">
-                    <svg class="animate-spin h-5 w-5 text-plm-pink" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <svg class="animate-spin h-5 w-5 text-pink-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                         <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                     </svg>
                     Preparando artículo...
                 </div>
             </div>
 
-            <div id="article-wrapper" class="hidden opacity-0 transition-opacity duration-700 h-full w-full">
-                <span id="article-category" class="text-[10px] font-bold text-plm-green uppercase tracking-widest mb-2 block"></span>
+            <!-- CONTENEDOR MODULAR DEL ARTÍCULO -->
+            <div id="article-wrapper" class="hidden opacity-0 transition-opacity duration-700 space-y-4 md:space-y-5">
                 
-                <div id="article-author" class="hidden items-center gap-1.5 border border-plm-dark rounded-full px-3 py-1 mb-6 bg-white" style="display:none">
-                    <span class="text-[9px] text-gray-500 uppercase tracking-widest">Autor:</span>
-                    <span id="article-author-name" class="text-[10px] font-bold text-plm-dark uppercase tracking-widest"></span>
-                </div>
-                
-                <h1 id="article-title" class="font-serif text-3xl sm:text-4xl md:text-5xl leading-tight mb-6"></h1>
+                <!-- MÓDULO BENTO 1: ENCABEZADO Y PORTADA -->
+                <section class="bento-card rounded-3xl p-6 sm:p-9 md:p-11">
+                    <div class="flex flex-wrap items-center gap-2.5 mb-5">
+                        <a id="article-category" href="blog.html" class="inline-block text-[10px] font-bold text-plm-green uppercase tracking-widest bg-white/90 border border-plm-dark/10 rounded-full px-3 py-1 shadow-sm"></a>
+                        
+                        <div id="article-author" class="hidden items-center gap-1.5 border border-plm-dark/10 rounded-full px-3 py-1 bg-plm-bg/90" style="display:none">
+                            <svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" class="opacity-50"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                            <span class="text-[9px] text-gray-500 uppercase tracking-widest">Autor:</span>
+                            <a id="article-author-name" href="blog.html" class="text-[10px] font-bold text-plm-dark uppercase tracking-widest"></a>
+                        </div>
+                    </div>
+                    
+                    <h1 id="article-title" class="font-serif text-3xl sm:text-4xl md:text-5xl leading-[1.12] tracking-tight text-plm-dark"></h1>
+                    <p id="article-meta" class="mt-4 text-[11px] font-bold uppercase tracking-widest text-gray-400"></p>
 
-                <div class="w-full h-48 sm:h-64 md:h-96 bg-gray-100 rounded-lg mb-8 overflow-hidden border border-gray-200">
-                    <img id="article-image" src="" alt="Portada del artículo" class="w-full h-full object-cover">
-                </div>
+                    <div class="w-full h-52 sm:h-72 md:h-[400px] bg-plm-sand/70 rounded-2xl mt-7 overflow-hidden border border-plm-dark/10 shadow-inner">
+                        <img id="article-image" src="" alt="Portada del artículo" class="w-full h-full object-cover">
+                    </div>
+                </section>
 
-               <div id="article-content" class="prose prose-sm md:prose-base prose-gray max-w-none leading-relaxed prose-p:my-2"></div>
+                <!-- MÓDULO BENTO 2: CUERPO DE LECTURA + PAGINACIÓN + COMPARTIR -->
+                <article class="bento-card rounded-3xl p-6 sm:p-9 md:p-12">
+                    <div id="article-content" class="prose prose-sm md:prose-base prose-gray max-w-none leading-relaxed prose-p:my-3 prose-headings:font-serif prose-headings:text-plm-dark prose-blockquote:border-l-2 prose-blockquote:border-plm-pink prose-blockquote:bg-plm-pink/25 prose-blockquote:py-2 prose-blockquote:px-4 prose-blockquote:rounded-r-xl prose-a:text-plm-dark prose-a:underline prose-a:decoration-plm-blue prose-a:decoration-2"></div>
 
-                <div id="reader-controls" class="hidden mt-8 pt-6 border-t border-gray-100 flex-col sm:flex-row items-center justify-between gap-3">
-                    <span id="reader-page-label" class="order-1 sm:order-2 text-[10px] font-bold uppercase tracking-widest text-gray-400"></span>
-                    <div class="order-2 sm:order-1 sm:contents grid grid-cols-2 w-full sm:w-auto gap-3">
-                        <button id="reader-prev" type="button" class="sm:order-1 invisible inline-flex items-center justify-center gap-1.5 text-[10px] font-bold uppercase tracking-widest bg-white border border-plm-dark text-plm-dark px-3 sm:px-4 py-3 sm:py-2 rounded-md hover:bg-plm-dark hover:text-white active:bg-plm-dark active:text-white transition">
-                            <span aria-hidden="true">←</span><span>Anterior</span>
-                        </button>
-                        <button id="reader-next" type="button" class="sm:order-3 inline-flex items-center justify-center gap-1.5 text-[10px] font-bold uppercase tracking-widest bg-plm-dark text-white px-3 sm:px-5 py-3 sm:py-2 rounded-md hover:bg-gray-700 active:bg-gray-700 transition disabled:opacity-40 disabled:cursor-default">
-                            <span>Siguiente</span><span aria-hidden="true">→</span>
+                    <div id="reader-controls" class="hidden mt-10 pt-6 border-t border-plm-dark/10 flex-col sm:flex-row items-center justify-between gap-3">
+                        <span id="reader-page-label" class="order-1 sm:order-2 text-[10px] font-bold uppercase tracking-widest text-gray-400"></span>
+                        <div class="order-2 sm:order-1 sm:contents grid grid-cols-2 w-full sm:w-auto gap-3">
+                            <button id="reader-prev" type="button" class="sm:order-1 invisible inline-flex items-center justify-center gap-1.5 text-[10px] font-bold uppercase tracking-widest bg-white border border-plm-dark/15 text-plm-dark px-4 sm:px-5 py-3 sm:py-2.5 rounded-full hover:bg-plm-dark hover:text-white active:bg-plm-dark active:text-white transition shadow-sm">
+                                <span aria-hidden="true">←</span><span>Anterior</span>
+                            </button>
+                            <button id="reader-next" type="button" class="sm:order-3 inline-flex items-center justify-center gap-1.5 text-[10px] font-bold uppercase tracking-widest bg-plm-dark text-white px-4 sm:px-6 py-3 sm:py-2.5 rounded-full hover:bg-gray-800 active:bg-gray-800 transition shadow-[0_8px_20px_-6px_rgba(34,34,34,0.28)] disabled:opacity-40 disabled:cursor-default">
+                                <span>Siguiente</span><span aria-hidden="true">→</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="reader-toggle-wrap" class="hidden mt-4 text-center">
+                        <button id="reader-toggle" type="button" class="text-[10px] font-bold uppercase tracking-widest text-gray-500 border-b border-plm-dark/30 hover:text-plm-dark transition">Ver artículo completo</button>
+                    </div>
+
+                    <div class="mt-10 pt-6 border-t border-plm-dark/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-gray-400">¿Te gustó el artículo?</span>
+                        <button id="share-button" class="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest bg-white border border-plm-dark/15 text-plm-dark px-5 py-2.5 rounded-full shadow-[0_6px_18px_-4px_rgba(34,34,34,0.06)] hover:-translate-y-0.5 hover:bg-plm-dark hover:text-white transition duration-200">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path>
+                            </svg>
+                            <span id="share-text">Copiar Enlace</span>
                         </button>
                     </div>
-                </div>
+                </article>
 
-                <div class="mt-10 pt-6 border-t border-gray-100 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-gray-400">¿Te gustó el artículo?</span>
-                    <button id="share-button" class="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest bg-white border border-plm-dark text-plm-dark px-4 py-2 rounded-md hover:bg-plm-dark hover:text-white transition duration-300">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path>
-                        </svg>
-                        <span id="share-text">Copiar Enlace</span>
-                    </button>
-                </div>
-
-                <div id="comments-section" class="hidden mt-12 pt-8 border-t border-gray-200">
-                    
-                    <h2 id="comments-count" class="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-5"></h2>
+                <!-- MÓDULO BENTO 3: COMENTARIOS -->
+                <section id="comments-section" class="hidden bento-card rounded-3xl p-6 sm:p-9 md:p-10">
+                    <h2 id="comments-count" class="text-[10px] font-bold uppercase tracking-[0.25em] text-gray-400 mb-5"></h2>
 
                     <div id="comments-list" class="space-y-4 mb-2"></div>
                     <button id="load-more-comments">Ver más comentarios</button>
-                    <div class="mb-8"></div>
+                    <div class="mb-7"></div>
 
-                    <div class="bg-gray-50 border border-plm-dark rounded-xl p-5">
-                        <p class="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-4">Dejá tu comentario</p>
+                    <div class="bg-plm-bg/90 border border-plm-dark/10 rounded-2xl p-5 sm:p-6">
+                        <p class="text-[10px] font-bold uppercase tracking-[0.25em] text-gray-400 mb-4">Dejá tu comentario</p>
                         
-                        <div id="reply-indicator" class="hidden mb-4 flex items-center justify-between bg-plm-blue/30 px-3 py-2 rounded-lg border border-plm-blue">
+                        <div id="reply-indicator" class="hidden mb-4 flex items-center justify-between bg-plm-blue/40 px-3.5 py-2 rounded-xl border border-plm-dark/10">
                             <span class="text-[10px] font-bold text-plm-dark uppercase tracking-widest">
-                                Respondiendo a: <span id="reply-to-name" class="text-plm-green font-extrabold"></span>
+                                Respondiendo a: <span id="reply-to-name" class="text-teal-700 font-extrabold"></span>
                             </span>
-                            <button id="cancel-reply" class="text-gray-500 hover:text-red-500 transition font-bold text-xs">✕</button>
+                            <button id="cancel-reply" type="button" aria-label="Cancelar respuesta" class="text-gray-500 hover:text-red-500 transition font-bold text-xs">✕</button>
                         </div>
 
-                        <input id="comment-author" type="text" placeholder="Tu nombre" class="comment-input mb-3">
-                        <textarea id="comment-content" placeholder="¿Qué te pareció el artículo?" class="comment-input mb-3"></textarea>
+                        <label for="comment-author" class="sr-only">Tu nombre</label>
+                        <input id="comment-author" type="text" maxlength="60" autocomplete="name" placeholder="Tu nombre" class="comment-input mb-3">
+                        <div class="sr-only-hp" aria-hidden="true"><label>No completar este campo <input id="comment-website" type="text" tabindex="-1" autocomplete="off"></label></div>
+                        <label for="comment-content" class="sr-only">Tu comentario</label>
+                        <textarea id="comment-content" maxlength="1000" placeholder="¿Qué te pareció el artículo?" class="comment-input mb-4"></textarea>
                         <div class="flex flex-wrap items-center gap-3">
                             <button id="comment-submit"
-                                class="text-[10px] font-bold uppercase tracking-widest bg-plm-dark text-white px-5 py-2 rounded-md hover:bg-gray-700 transition disabled:opacity-50">
+                                class="text-[10px] font-bold uppercase tracking-widest bg-plm-dark text-white px-6 py-2.5 rounded-full hover:-translate-y-0.5 hover:bg-gray-800 transition shadow-[0_8px_20px_-6px_rgba(34,34,34,0.28)] disabled:opacity-50">
                                 Publicar comentario
                             </button>
-                            <p id="comment-feedback" class="text-[10px] hidden"></p>
+                            <p id="comment-feedback" class="text-[10px] font-medium hidden"></p>
                         </div>
                     </div>
+                </section>
 
-                </div>
+                <!-- SEGUÍ LEYENDO -->
+                <section id="related-section" class="hidden">
+                    <div class="flex items-end justify-between gap-4 mb-4 px-1">
+                        <h2 class="font-serif text-2xl md:text-3xl tracking-tight">Seguí leyendo</h2>
+                        <a href="blog.html" class="text-[11px] font-bold uppercase tracking-widest border-b border-plm-dark/40 pb-0.5 hover:border-plm-dark transition">Ver todos →</a>
+                    </div>
+                    <div id="related" class="flex flex-col gap-3 md:gap-4"></div>
+                </section>
+
+                <!-- MÓDULO BENTO 4: CONVOCATORIA ABIERTA -->
+                <section class="bg-gradient-to-br from-plm-pink/55 via-white/85 to-plm-blue/50 backdrop-blur-xl border border-plm-dark/10 rounded-3xl p-7 sm:p-10 text-center flex flex-col items-center justify-center shadow-[0_14px_38px_-12px_rgba(244,114,182,0.18),inset_0_1px_0_rgba(255,255,255,0.92)]">
+                    <span class="inline-block bg-white/85 border border-plm-dark/10 rounded-full px-3.5 py-1 text-[10px] font-bold uppercase tracking-[0.28em] text-plm-dark mb-3 shadow-sm">Convocatoria abierta</span>
+                    <h3 class="font-serif text-2xl md:text-3xl mb-3 text-plm-dark">¿Te gustaría escribir en polifonia?</h3>
+                    <p class="text-xs sm:text-sm text-gray-600 mb-6 max-w-md leading-relaxed">Si tenés ganas de compartir historias, reflexiones o tu opinión sobre este tema, ¡este es tu lugar!</p>
+                    <a href="postulate.html" class="bg-plm-dark text-white rounded-full px-8 py-3.5 text-xs font-bold uppercase tracking-widest hover:-translate-y-0.5 hover:bg-gray-800 transition shadow-[0_12px_28px_-6px_rgba(34,34,34,0.3)] flex items-center gap-2.5">
+                        <span class="w-2 h-2 rounded-full bg-pink-400"></span> Quiero publicar
+                    </a>
+                </section>
+
             </div>
-<div class="mt-12 bg-plm-pink/30 border border-plm-dark rounded-xl p-6 md:p-8 text-center flex flex-col items-center justify-center">
-    <span class="text-[10px] font-bold uppercase tracking-[0.3em] text-plm-dark mb-3">Convocatoria abierta</span>
-    <h3 class="font-serif text-2xl md:text-3xl mb-4 text-plm-dark">¿Te gustaría escribir en polifonia?</h3>
-    <p class="text-xs text-gray-600 mb-6 max-w-md leading-relaxed">Si tenés ganas de compartir historias, reflexiones o tu opinión sobre este tema, ¡este es tu lugar!</p>
-    <a href="postulate.html" class="bg-plm-dark text-white rounded-full px-8 py-3 text-xs font-bold uppercase tracking-widest hover:bg-gray-800 transition shadow-lg flex items-center gap-2">
-        <span class="w-2 h-2 rounded-full bg-pink-400"></span> Quiero publicar
-    </a>
-</div>
-        </article>
+        </main>
+    </div>
     </div>
 
+    <site-footer></site-footer>
+
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="common.js"></script>
     <script src="articulo.js"></script>
 
     <script>
-        /* BOTÓN REGRESAR
-           Si el usuario viene de la misma web (polifonia.vercel.app) y no de otro artículo,
-           usa history.back() para no romper el historial. En cualquier otro caso
-           (link externo, WhatsApp, directo) manda al index. */
-        const INDEX_URL = 'https://polifonia.vercel.app';
-        document.getElementById('back-btn').addEventListener('click', () => {
-            const ref = document.referrer;
-            const cameFromSite = ref && ref.startsWith(INDEX_URL) && !ref.includes('articulo');
-            if (cameFromSite) {
-                window.history.back();
-            } else {
-                window.location.href = INDEX_URL;
-            }
-        });
-
         /* SCROLL TO TOP */
         const scrollBtn = document.getElementById('scroll-to-top');
         window.addEventListener('scroll', () => {
