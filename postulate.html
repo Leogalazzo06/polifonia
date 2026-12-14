@@ -1,229 +1,149 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Postulate | polifonia</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiero publicar · polifonia</title>
+    <meta name="description" content="Postulate para escribir en polifonía: contanos quién sos y de qué te gustaría escribir.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Quiero publicar · polifonia">
+    <meta property="og:description" content="Sumá tu voz a polifonía.">
+    <meta name="theme-color" content="#FAF9F6">
+    <script>document.documentElement.classList.add("js")</script>
     <link rel="icon" type="image/png" href="favicon-recreado-favicon.png">
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'plm-bg': '#f4f7f6',
-                        'plm-green': '#a8c292',
-                        'plm-pink': '#fcd5e3',
-                        'plm-blue': '#bde3df',
-                        'plm-dark': '#222222',
-                    },
-                    fontFamily: {
-                        'serif': ['"Playfair Display"', 'serif'],
-                        'sans': ['"Inter"', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        .grid-bg {
-            background-image: 
-                linear-gradient(to right, #e2e8f0 1px, transparent 1px),
-                linear-gradient(to bottom, #e2e8f0 1px, transparent 1px);
-            background-size: 40px 40px;
-        }
-    </style>
+    <script src="tailwind-config.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,800;1,400;1,700&display=swap" rel="stylesheet">
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-LFG866CLPZ"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-LFG866CLPZ');</script>
+    <link rel="stylesheet" href="styles.css">
+    <script src="layout.js"></script>
 </head>
-<body class="bg-plm-bg font-sans text-plm-dark antialiased px-4 py-6 md:py-8 grid-bg min-h-screen flex items-center justify-center">
+<body class="bg-plm-bg font-sans text-plm-dark antialiased">
+    <site-header active=""></site-header>
 
-    <div class="max-w-[700px] w-full bg-white border border-plm-dark shadow-2xl overflow-hidden rounded-2xl relative">
-        <div class="h-2 w-full bg-plm-pink flex-shrink-0"></div>
-        
-        <div class="p-5 md:p-8">
-            <div class="flex items-center justify-between mb-5 md:mb-6 border-b border-gray-100 pb-4 md:pb-6">
-                <div>
-                    <h1 class="font-serif text-2xl md:text-4xl font-bold tracking-tighter mb-1 md:mb-2">Quiero publicar ✦</h1>
-                    <p class="text-[10px] md:text-xs text-gray-500 tracking-widest uppercase font-bold">Sumate al equipo de polifonia</p>
-                </div>
-                <a href="index.html" class="w-9 h-9 md:w-10 md:h-10 flex items-center justify-center rounded-full border border-gray-200 text-gray-400 hover:bg-gray-50 hover:text-plm-dark transition flex-shrink-0">
-                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-                </a>
-            </div>
-
-            <div class="mb-6 md:mb-8">
-                <p class="text-[13px] md:text-xs text-gray-600 mb-3 md:mb-4 leading-relaxed">
-                    Polifonía es un espacio libre y abierto, destinado a personas que desean expresar sus ideas, reflexiones, experiencias o creaciones. Aunque valoramos la libertad creativa, mantenemos una estética cuidada y una armonía que preserva el propósito original del proyecto.
-                </p>
-                <div class="bg-plm-green/20 border border-plm-green rounded-xl px-4 py-3 md:px-5 md:py-4">
-                    <p class="text-xs md:text-[11px] text-gray-700 leading-relaxed">
-                        Los autores redactan a voluntad, siempre respetando el espíritu del espacio. Si tenés ganas de compartir historias, reflexiones, opiniones, dedicatorias, entrevistas o cualquier contenido que te nazca… <span class="font-bold text-plm-dark">este es un lindo lugar para hacerlo.</span>
-                    </p>
-                </div>
-            </div>
-
-            <form id="postulation-form" class="space-y-4 md:space-y-5">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5">
-                    <div>
-                        <label class="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1.5 md:mb-2">Nombre</label>
-                        <input type="text" id="p-nombre" required class="w-full border border-gray-200 rounded-lg px-3.5 py-2.5 focus:outline-none focus:border-plm-dark focus:ring-1 focus:ring-plm-dark text-sm bg-gray-50">
-                    </div>
-                    <div>
-                        <label class="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1.5 md:mb-2">Apellido</label>
-                        <input type="text" id="p-apellido" required class="w-full border border-gray-200 rounded-lg px-3.5 py-2.5 focus:outline-none focus:border-plm-dark focus:ring-1 focus:ring-plm-dark text-sm bg-gray-50">
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5">
-                    <div>
-                        <label class="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1.5 md:mb-2">Usuario de Instagram</label>
-                        <input type="text" id="p-instagram" placeholder="@usuario" required class="w-full border border-gray-200 rounded-lg px-3.5 py-2.5 focus:outline-none focus:border-plm-dark focus:ring-1 focus:ring-plm-dark text-sm bg-gray-50">
-                    </div>
-                   <div>
-    <label class="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1.5 md:mb-2">WhatsApp</label>
-    <input type="tel" id="p-whatsapp" placeholder="Ej: +54 9..." required class="w-full border border-gray-200 rounded-lg px-3.5 py-2.5 focus:outline-none focus:border-plm-dark focus:ring-1 focus:ring-plm-dark text-sm bg-gray-50">
-</div>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5">
-                    <div>
-                        <label class="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1.5 md:mb-2">Tipo de participación</label>
-                        <select id="p-participacion" required class="w-full border border-gray-200 rounded-lg px-3.5 py-2.5 focus:outline-none focus:border-plm-dark focus:ring-1 focus:ring-plm-dark text-sm bg-gray-50">
-                            <option value="">Seleccioná una opción...</option>
-                            <option value="Autor fijo">Autor Fijo (Mín. 1 artículo por semana)</option>
-                            <option value="Autor ocasional">Autor Ocasional</option>
-                        </select>   
-                    </div>
-                    <div>
-                        <label class="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1.5 md:mb-2">Columna/Categoría a aportar</label>
-                        <input type="text" id="p-categoria" placeholder="Ej: Cine, Poesía, Deportes..." required class="w-full border border-gray-200 rounded-lg px-3.5 py-2.5 focus:outline-none focus:border-plm-dark focus:ring-1 focus:ring-plm-dark text-sm bg-gray-50">
-                    </div>
-                </div>
-
-                <div class="bg-gray-50 border border-gray-200 rounded-xl p-4 md:p-5">
-                    <label class="block text-[10px] font-bold text-plm-dark uppercase tracking-widest mb-3">¿Tenés algún título académico?</label>
-                    <div class="flex items-center gap-6 mb-3">
-                        <label class="flex items-center gap-2 cursor-pointer">
-                            <input type="radio" name="tiene_titulo" value="no" checked class="w-4 h-4 text-plm-dark focus:ring-plm-dark border-gray-300">
-                            <span class="text-sm font-medium text-gray-600">No</span>
-                        </label>
-                        <label class="flex items-center gap-2 cursor-pointer">
-                            <input type="radio" name="tiene_titulo" value="si" class="w-4 h-4 text-plm-dark focus:ring-plm-dark border-gray-300">
-                            <span class="text-sm font-medium text-gray-600">Sí</span>
-                        </label>
-                    </div>
-                    
-                    <div id="campo-titulo" class="hidden slide-up mt-3">
-                        <label class="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1.5 md:mb-2">¿De qué es tu título?</label>
-                        <input type="text" id="p-titulo-detalle" placeholder="Ej: Lic. en Administración, Fotógrafo..." class="w-full border border-gray-200 rounded-lg px-3.5 py-2.5 focus:outline-none focus:border-plm-dark focus:ring-1 focus:ring-plm-dark text-sm bg-white">
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1.5 md:mb-2">Contame tu propuesta / Sobre mí</label>
-                    <textarea id="p-comentario" required rows="3" placeholder="Presentate brevemente y contame de qué te gustaría escribir..." class="w-full border border-gray-200 rounded-lg px-3.5 py-2.5 focus:outline-none focus:border-plm-dark focus:ring-1 focus:ring-plm-dark text-sm bg-gray-50 resize-none"></textarea>
-                </div>
-
-                <div class="flex items-start gap-3 mt-4 mb-2">
-                    <input type="checkbox" id="p-consentimiento" required class="mt-0.5 w-4 h-4 text-plm-dark focus:ring-plm-dark border-gray-300 rounded cursor-pointer shrink-0">
-                    <label for="p-consentimiento" class="text-[11px] md:text-xs text-gray-600 leading-snug cursor-pointer">
-                        Autorizo a polifonia a recibir y evaluar mis datos de contacto e información personal para participar en el blog. 
-                    </label>
-                </div>
-
-                <div id="feedback-wrapper" class="hidden relative rounded-lg p-3 md:p-4 mb-4">
-                    <p id="feedback-text" class="text-sm font-bold text-center pr-6"></p>
-                    <button type="button" id="btn-close-feedback" class="absolute top-1/2 right-3 -translate-y-1/2 opacity-60 hover:opacity-100 transition p-1">
-                        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-                    </button>
-                </div>
-
-                <button type="submit" id="btn-submit" class="w-full bg-plm-dark text-white rounded-lg py-3 text-xs font-bold uppercase tracking-widest hover:bg-gray-800 transition flex items-center justify-center gap-2 shadow-md mt-4">
-                    Enviar Postulación
-                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-                </button>
-            </form>
-        </div>
+    <div class="grid-bg hero-glow border-b border-plm-dark/10 text-center px-4 py-12 md:py-20">
+        <h1 class="font-serif text-5xl md:text-7xl tracking-tight mb-4">quiero <span class="hl hl-pink">publicar</span> ✦</h1>
+        <p class="max-w-md mx-auto text-sm md:text-base text-gray-600 leading-relaxed">Sumá tu voz al equipo de polifonía.</p>
     </div>
 
+    <main class="px-4 md:px-8 py-10 md:py-16">
+        <div class="max-w-[760px] mx-auto space-y-5">
+
+            <section class="card-plm card-static rounded-3xl p-6 md:p-9">
+                <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-5">
+                    Polifonía es un espacio libre y abierto para quienes quieren expresar ideas, reflexiones, experiencias o creaciones. Valoramos la libertad creativa y cuidamos una estética y una armonía que preservan el propósito original del proyecto.
+                </p>
+                <div class="bg-plm-green/25 border border-plm-green/60 rounded-2xl px-5 py-4">
+                    <p class="text-sm text-gray-700 leading-relaxed">
+                        Quienes escriben lo hacen a voluntad, respetando el espíritu del espacio. Si querés compartir historias, reflexiones, opiniones, dedicatorias, entrevistas o cualquier contenido que te nazca, <strong class="text-plm-dark">este es un lindo lugar para hacerlo.</strong>
+                    </p>
+                </div>
+            </section>
+
+            <section id="form-card" class="card-plm card-static rounded-3xl p-6 md:p-9">
+                <h2 class="font-serif text-2xl md:text-3xl tracking-tight mb-1">Tu postulación</h2>
+                <p class="text-sm text-gray-500 mb-7">Todos los campos son obligatorios, salvo el título.</p>
+
+                <form id="postulation-form" class="space-y-8" novalidate>
+
+                    <fieldset class="space-y-4">
+                        <legend class="font-serif text-lg mb-3">Sobre vos</legend>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="p-nombre" class="field-label">Nombre</label>
+                                <input type="text" id="p-nombre" maxlength="60" autocomplete="given-name" required class="field">
+                            </div>
+                            <div>
+                                <label for="p-apellido" class="field-label">Apellido</label>
+                                <input type="text" id="p-apellido" maxlength="60" autocomplete="family-name" required class="field">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="p-instagram" class="field-label">Usuario de Instagram</label>
+                                <input type="text" id="p-instagram" maxlength="40" placeholder="@usuario" autocapitalize="none" required class="field">
+                            </div>
+                            <div>
+                                <label for="p-whatsapp" class="field-label">WhatsApp</label>
+                                <input type="tel" id="p-whatsapp" maxlength="25" autocomplete="tel" placeholder="+54 9 ..." required class="field">
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="space-y-4">
+                        <legend class="font-serif text-lg mb-3">Tu participación</legend>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="p-participacion" class="field-label">Tipo de participación</label>
+                                <select id="p-participacion" required class="field">
+                                    <option value="">Elegí una opción…</option>
+                                    <option value="Autor fijo">Autor fijo (mínimo 1 artículo por semana)</option>
+                                    <option value="Autor ocasional">Autor ocasional</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="p-categoria" class="field-label">Columna o categoría</label>
+                                <input type="text" id="p-categoria" maxlength="60" placeholder="Cine, poesía, deportes…" required class="field">
+                            </div>
+                        </div>
+
+                        <div class="bg-white/70 border border-plm-dark/10 rounded-2xl p-4 md:p-5">
+                            <p id="titulo-q" class="field-label !mb-3">¿Tenés algún título académico?</p>
+                            <div class="flex items-center gap-3" role="radiogroup" aria-labelledby="titulo-q">
+                                <label class="choice"><input type="radio" name="tiene_titulo" value="no" checked class="sr-only peer"><span class="choice-pill">No</span></label>
+                                <label class="choice"><input type="radio" name="tiene_titulo" value="si" class="sr-only peer"><span class="choice-pill">Sí</span></label>
+                            </div>
+                            <div id="campo-titulo" class="hidden slide-up mt-4">
+                                <label for="p-titulo-detalle" class="field-label">¿De qué es tu título?</label>
+                                <input type="text" id="p-titulo-detalle" maxlength="100" placeholder="Lic. en Administración, fotógrafo…" class="field">
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend class="font-serif text-lg mb-3">Tu propuesta</legend>
+                        <label for="p-comentario" class="field-label">Presentate y contanos de qué te gustaría escribir</label>
+                        <textarea id="p-comentario" required rows="5" maxlength="1500" class="field resize-none"></textarea>
+                        <p class="text-[11px] text-gray-400 mt-1.5 text-right"><span id="comentario-count">0</span>/1500</p>
+                    </fieldset>
+
+                    <div class="sr-only-hp" aria-hidden="true"><label>No completar este campo <input type="text" id="p-website" tabindex="-1" autocomplete="off"></label></div>
+
+                    <div class="flex items-start gap-3">
+                        <input type="checkbox" id="p-consentimiento" required class="mt-0.5 w-4 h-4 accent-plm-dark rounded cursor-pointer shrink-0">
+                        <label for="p-consentimiento" class="text-xs md:text-sm text-gray-600 leading-snug cursor-pointer">
+                            Autorizo a polifonía a recibir y evaluar mis datos de contacto e información personal para participar en el blog.
+                        </label>
+                    </div>
+
+                    <div id="feedback-wrapper" role="alert" class="hidden relative rounded-2xl px-4 py-3">
+                        <p id="feedback-text" class="text-sm font-semibold text-center pr-6"></p>
+                        <button type="button" id="btn-close-feedback" aria-label="Cerrar aviso" class="absolute top-1/2 right-3 -translate-y-1/2 opacity-60 hover:opacity-100 transition p-1">
+                            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                        </button>
+                    </div>
+
+                    <button type="submit" id="btn-submit" class="w-full bg-plm-dark text-white rounded-full py-3.5 text-sm font-bold hover:-translate-y-0.5 disabled:opacity-60 disabled:hover:translate-y-0 transition duration-200 shadow-[0_12px_28px_-6px_rgba(34,34,34,0.28)]">Enviar postulación</button>
+                </form>
+            </section>
+
+            <section id="done-card" class="hidden card-plm card-static rounded-3xl p-8 md:p-12 text-center" tabindex="-1">
+                <div class="mx-auto mb-5 w-14 h-14 rounded-full bg-plm-green/70 border border-plm-dark/15 flex items-center justify-center text-2xl" aria-hidden="true">✦</div>
+                <h2 class="font-serif text-3xl md:text-4xl tracking-tight mb-3">¡Recibimos tu postulación!</h2>
+                <p class="text-sm md:text-base text-gray-600 max-w-md mx-auto mb-7 leading-relaxed">Vamos a leerla con cuidado y nos ponemos en contacto con vos pronto por WhatsApp o Instagram.</p>
+                <div class="flex flex-wrap justify-center gap-3">
+                    <a href="blog.html" class="bg-white/85 border border-plm-dark/15 rounded-full px-7 py-3 text-sm font-bold hover:-translate-y-0.5 hover:bg-plm-blue/70 transition duration-200">Leer el blog</a>
+                    <a href="index.html" class="bg-plm-pink/85 border border-plm-dark/15 rounded-full px-7 py-3 text-sm font-bold hover:-translate-y-0.5 hover:bg-plm-pink transition duration-200">Volver al inicio</a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <site-footer></site-footer>
+
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script>
-        const supabaseUrl = 'https://gwtjajhssvaxnlbycdtx.supabase.co';
-        const supabaseKey = 'sb_publishable_qb7kHS1lsN7X_aF4TBfqCA_3Yq2dEoz'; 
-        const supabaseClient = window.supabase.createClient(supabaseUrl, supabaseKey);
-
-        const radios = document.querySelectorAll('input[name="tiene_titulo"]');
-        const campoTitulo = document.getElementById('campo-titulo');
-        const tituloDetalle = document.getElementById('p-titulo-detalle');
-
-        radios.forEach(radio => {
-            radio.addEventListener('change', (e) => {
-                if(e.target.value === 'si') {
-                    campoTitulo.classList.remove('hidden');
-                    tituloDetalle.required = true;
-                } else {
-                    campoTitulo.classList.add('hidden');
-                    tituloDetalle.required = false;
-                    tituloDetalle.value = '';
-                }
-            });
-        });
-
-        // Lógica del feedback cerrable
-        const feedbackWrapper = document.getElementById('feedback-wrapper');
-        const feedbackText = document.getElementById('feedback-text');
-        const btnCloseFeedback = document.getElementById('btn-close-feedback');
-
-        btnCloseFeedback.addEventListener('click', () => {
-            feedbackWrapper.classList.add('hidden');
-        });
-
-        const form = document.getElementById('postulation-form');
-        const btnSubmit = document.getElementById('btn-submit');
-
-        form.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            
-            // Verificamos si el checkbox está seleccionado (aunque HTML5 validation ya lo bloquea, lo doble-chequeamos)
-            const consentimiento = document.getElementById('p-consentimiento').checked;
-            if(!consentimiento) return;
-
-            btnSubmit.disabled = true;
-            btnSubmit.innerHTML = 'Enviando...';
-            feedbackWrapper.classList.add('hidden');
-
-            const payload = {
-                nombre: document.getElementById('p-nombre').value,
-                apellido: document.getElementById('p-apellido').value,
-                instagram: document.getElementById('p-instagram').value,
-                whatsapp: document.getElementById('p-whatsapp').value,
-                tipo_participacion: document.getElementById('p-participacion').value,
-                categoria: document.getElementById('p-categoria').value,
-                comentario: document.getElementById('p-comentario').value,
-                tiene_titulo: document.querySelector('input[name="tiene_titulo"]:checked').value === 'si',
-                titulo_detalle: document.getElementById('p-titulo-detalle').value || null
-            };
-
-            try {
-                const { error } = await supabaseClient.from('postulaciones').insert([payload]);
-                
-                if (error) throw error;
-
-                form.reset();
-                campoTitulo.classList.add('hidden');
-                
-                feedbackText.textContent = '¡Postulación enviada con éxito! Nos pondremos en contacto pronto.';
-                feedbackWrapper.className = 'relative rounded-lg p-3 md:p-4 mb-4 bg-green-50 text-green-600 block slide-up';
-
-            } catch (err) {
-                console.error(err);
-                feedbackText.textContent = 'Hubo un error al enviar tu postulación. Intentá de nuevo.';
-                feedbackWrapper.className = 'relative rounded-lg p-3 md:p-4 mb-4 bg-red-50 text-red-600 block slide-up';
-            } finally {
-                btnSubmit.disabled = false;
-                btnSubmit.innerHTML = `Enviar Postulación <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>`;
-            }
-        });
-    </script>
+    <script src="common.js"></script>
+    <script src="postulate.js"></script>
 </body>
 </html>
