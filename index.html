@@ -4,436 +4,153 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>polifonia</title>
+    <meta name="description" content="Polifonía: un espacio para compartir ideas, reflexiones y creatividad. Muchas voces, un solo lugar.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="polifonia">
+    <meta property="og:description" content="Polifonía: un espacio para compartir ideas, reflexiones y creatividad. Muchas voces, un solo lugar.">
+    <meta name="theme-color" content="#FAF9F6">
+    <script>document.documentElement.classList.add("js")</script>
     <link rel="icon" type="image/png" href="favicon-recreado-favicon.png">
-
     <script src="https://cdn.tailwindcss.com"></script>
-    
+    <script src="tailwind-config.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,800;1,400;1,700&display=swap" rel="stylesheet">
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-LFG866CLPZ"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-LFG866CLPZ');
-</script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-LFG866CLPZ"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-LFG866CLPZ');</script>
+    <link rel="stylesheet" href="styles.css">
+    <script src="layout.js"></script>
     <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'plm-bg': '#f4f7f6',
-                        'plm-green': '#a8c292',
-                        'plm-pink': '#fcd5e3',
-                        'plm-blue': '#bde3df',
-                        'plm-dark': '#222222',
-                    },
-                    fontFamily: {
-                        'serif': ['"Playfair Display"', 'serif'],
-                        'sans': ['"Inter"', 'sans-serif'],
-                    },
-                }
-            }
-        }
-    </script>
-
-    <style type="text/css">
-        /* Fondo de cuadrícula estilo cuaderno */
-        .grid-bg {
-            background-image: 
-                linear-gradient(to right, #e2e8f0 1px, transparent 1px),
-                linear-gradient(to bottom, #e2e8f0 1px, transparent 1px);
-            background-size: 40px 40px;
-        }
-
-        /* Animación de la franja infinita */
-        @keyframes marquee {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
-        .animate-marquee {
-            display: flex;
-            width: 200%;
-            animation: marquee 20s linear infinite;
-        }
-
-        /* Estilo para las tarjetas con scroll horizontal en móvil (Ya no es necesario pero se mantiene por si lo usas en otra sección) */
-        .cards-container::-webkit-scrollbar {
-            display: none;
-        }
-        .cards-container {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-
-        /* Ocultar barra de scroll para las categorías */
-        .hide-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .hide-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-
-        /* SKELETON LOADER (cards de artículos) */
-        @keyframes shimmer {
-            0%   { background-position: -400px 0; }
-            100% { background-position: 400px 0; }
-        }
-        .skeleton-shimmer {
-            background-image: linear-gradient(90deg, #f1f5f4 25%, #e2e8e6 37%, #f1f5f4 63%);
-            background-size: 800px 100%;
-            animation: shimmer 1.6s ease-in-out infinite;
-        }
-        .skeleton-card {
-            animation: slideUp 0.4s ease both;
-        }
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(10px); }
-            to   { opacity: 1; transform: translateY(0); }
-        }
-    </style>
+    // Enlaces viejos (index.html#articulos, etc.) → nuevas páginas
+    (function () {
+        var m = { '#articulos': 'blog.html', '#sobre-mi': 'nosotros.html#sobre-mi', '#participantes': 'nosotros.html#voces' };
+        if (m[location.hash]) location.replace(m[location.hash]);
+    })();
+</script>
 </head>
-<body class="bg-plm-green font-sans text-plm-dark antialiased px-2 md:px-4 py-4 md:py-8">
+<body class="bg-plm-bg font-sans text-plm-dark antialiased">
+    <site-header active="inicio"></site-header>
+        <div class="grid-bg hero-glow relative overflow-hidden border-b border-plm-dark/10 min-h-[480px] md:min-h-[560px] flex flex-col">
 
-    <div id="inicio" class="max-w-[1200px] mx-auto bg-white border border-plm-dark shadow-2xl overflow-hidden">
-        
-        <div class="bg-plm-blue border-b border-plm-dark py-2 text-center text-[10px] font-bold tracking-[0.2em] uppercase">
-            @polifonia.ok en Instagram
-        </div>
-
-        <div class="grid-bg relative border-b border-plm-dark min-h-[500px] md:min-h-[600px] flex flex-col">
-            
-            <header class="flex items-center justify-between px-4 md:px-8 py-4 md:py-6 border-b border-gray-200 bg-white/80 backdrop-blur-md relative z-50">
-                <div class="text-3xl md:text-4xl font-serif font-bold tracking-tighter">polifonia.</div>
-                
-                <nav class="hidden lg:flex gap-8 text-[10px] font-bold tracking-widest uppercase text-gray-500">
-                    <a href="#inicio" class="hover:text-plm-dark transition">Inicio</a>
-                    <a href="#articulos" class="hover:text-plm-dark transition">Artículos</a>
-                    <a href="#sobre-mi" class="hover:text-plm-dark transition">Sobre Mí</a>
-                    <a href="#sobre-mi" class="hover:text-plm-dark transition">Contacto</a>
-                </nav>
-
-                <div class="flex items-center gap-3">
-                    <button id="mobile-menu-btn" class="lg:hidden p-2 text-plm-dark focus:outline-none">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
-                        </svg>
-                    </button>
-                </div>
-            </header>
-
-            <div id="mobile-menu" class="hidden flex-col items-center gap-6 py-6 bg-white/95 backdrop-blur-md border-b border-plm-dark absolute top-[72px] md:top-[88px] left-0 w-full z-40 shadow-lg lg:hidden">
-                <a href="#inicio" class="mobile-link text-xs font-bold tracking-widest uppercase text-gray-500 hover:text-plm-dark transition">Inicio</a>
-                <a href="#articulos" class="mobile-link text-xs font-bold tracking-widest uppercase text-gray-500 hover:text-plm-dark transition">Artículos</a>
-                <a href="#sobre-mi" class="mobile-link text-xs font-bold tracking-widest uppercase text-gray-500 hover:text-plm-dark transition">Sobre Mí</a>
-                <a href="#sobre-mi" class="mobile-link text-xs font-bold tracking-widest uppercase text-gray-500 hover:text-plm-dark transition">Contacto</a>
-
-            </div>
-
-            <div class="flex-grow flex flex-col items-center justify-center text-center px-4 md:px-6 py-12 md:py-20 relative z-10">
+            <div class="w-full max-w-[1200px] mx-auto flex-grow flex flex-col items-center justify-center text-center px-4 md:px-6 py-12 md:py-20 relative z-10">
 
                 <!-- ★ Chispitas / destellos — arriba izquierda -->
-                <div class="absolute left-4 md:left-10 top-5 md:top-16 text-plm-dark opacity-70">
+                <div class="float-a absolute left-4 md:left-10 top-5 md:top-16 text-plm-dark">
                     <svg width="26" height="26" class="md:w-10 md:h-10" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z"></path>
                     </svg>
                 </div>
 
                 <!-- ★ Lapicera — arriba derecha -->
-                <div class="absolute right-5 md:right-16 top-4 md:top-10 text-plm-dark opacity-70 rotate-12">
+                <div class="float-b absolute right-5 md:right-16 top-4 md:top-10 text-plm-dark rotate-12">
                     <svg width="24" height="24" class="md:w-9 md:h-9" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"/>
                         <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 7.125L18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10"/>
                     </svg>
                 </div>
 
-                <!-- ★ Mate — abajo izquierda (visible siempre) -->
-                <div class="absolute left-4 md:left-14 bottom-16 md:bottom-24 text-plm-dark opacity-70 rotate-[-6deg]">
+                <!-- ★ Mate — abajo izquierda -->
+                <div class="float-c absolute left-4 md:left-24 bottom-16 md:bottom-44 text-plm-dark rotate-[-6deg]">
                     <svg width="26" height="26" class="md:w-10 md:h-10" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                        <!-- vaso mate -->
                         <path stroke-linecap="round" stroke-linejoin="round" d="M7 6h10l-1.5 11a2 2 0 01-2 1.8h-3a2 2 0 01-2-1.8L7 6z"/>
-                        <!-- bombilla -->
                         <line x1="12" y1="6" x2="12" y2="2" stroke-linecap="round"/>
                         <circle cx="12" cy="2" r="0.8" fill="currentColor"/>
-                        <!-- asa -->
                         <path stroke-linecap="round" d="M17 9.5c1.5 0 2.5 1 2.5 2.5s-1 2.5-2.5 2.5"/>
                     </svg>
                 </div>
 
-                <!-- ★ Termo — abajo derecha (visible siempre) -->
-                <div class="absolute right-5 md:right-16 bottom-14 md:bottom-20 text-plm-dark opacity-70 rotate-[5deg]">
+                <!-- ★ Termo — abajo derecha -->
+                <div class="float-a absolute right-5 md:right-16 bottom-14 md:bottom-20 text-plm-dark rotate-[5deg]">
                     <svg width="24" height="24" class="md:w-9 md:h-9" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                        <!-- cuerpo del termo -->
                         <rect x="8" y="4" width="8" height="15" rx="3" stroke-linecap="round"/>
-                        <!-- tapa -->
                         <rect x="9" y="2" width="6" height="3" rx="1"/>
-                        <!-- línea decorativa -->
                         <line x1="8" y1="10" x2="16" y2="10" stroke-linecap="round"/>
                     </svg>
                 </div>
 
                 <!-- ★ Libro — centro derecha (solo md+) -->
-                <div class="hidden md:block absolute right-8 top-1/2 -translate-y-1/2 text-plm-dark opacity-50">
+                <div class="float-c hidden md:block absolute right-8 top-1/2 -translate-y-1/2 text-plm-dark">
                     <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/>
                     </svg>
                 </div>
 
                 <!-- ★ Luna — centro izquierda (solo md+) -->
-                <div class="hidden md:block absolute left-8 top-1/2 -translate-y-1/2 text-plm-dark opacity-40">
+                <div class="float-b hidden md:block absolute left-8 top-1/2 -translate-y-1/2 text-plm-dark">
                     <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"/>
                     </svg>
                 </div>
 
-                <!-- ★ Notita — en mobile va inline centrada arriba del título; en md+ sigue en absoluta -->
-                <div class="md:hidden mb-5 bg-plm-pink border border-plm-dark p-3 rotate-[-2deg] max-w-[160px] text-[10px] font-bold uppercase leading-tight text-center z-20">
+                <!-- ★ Notita de cristal pastel -->
+                <div class="md:hidden mb-5 bg-plm-pink/75 backdrop-blur-md border border-plm-dark/10 rounded-xl px-3.5 py-2.5 rotate-[-2deg] max-w-[175px] text-[10px] font-bold uppercase leading-tight text-center z-20 shadow-[0_8px_24px_-6px_rgba(244,114,182,0.28)]">
                     Ideas, reflexiones y creatividad en un solo lugar
                 </div>
-                <div class="hidden md:block absolute left-8 bottom-20 bg-plm-pink border border-plm-dark p-3 rotate-[-4deg] max-w-[140px] text-[10px] font-bold uppercase leading-tight text-left z-20">
+                <div class="hidden md:block absolute left-8 bottom-20 bg-plm-pink/75 backdrop-blur-md border border-plm-dark/10 rounded-xl px-3.5 py-3 rotate-[-4deg] max-w-[150px] text-[10px] font-bold uppercase leading-tight text-left z-20 shadow-[0_10px_28px_-6px_rgba(244,114,182,0.28)]">
                     Ideas, reflexiones y creatividad en un solo lugar
                 </div>
 
-                <h1 class="font-serif text-5xl sm:text-6xl md:text-8xl lg:text-9xl leading-[1.1] md:leading-[0.85] mb-8">
-                    un <span class="relative">espacio<span class="absolute inset-x-0 bottom-1 md:bottom-2 h-4 md:h-8 bg-plm-blue/60 -z-10 rounded-md"></span></span><br>
-                    <span class="italic font-normal">para</span> compartir
+                <h1 class="font-serif text-5xl sm:text-6xl md:text-8xl lg:text-9xl leading-[1.1] md:leading-[0.95] tracking-tight text-balance mb-5">
+                    un <span class="relative">espacio<span class="absolute inset-x-0 bottom-1 md:bottom-2 h-4 md:h-8 bg-plm-blue/65 -z-10 rounded-lg"></span></span><br>
+                    <span class="italic font-normal">para</span> <span class="relative">compartir<span class="absolute inset-x-0 bottom-1 md:bottom-2 h-4 md:h-8 bg-plm-pink/75 -z-10 rounded-lg"></span></span>
                 </h1>
+                <p class="max-w-md text-sm md:text-base text-gray-600 leading-relaxed mb-8 md:mb-10">Un blog colectivo donde cada voz suma.</p>
 
                 <div class="flex flex-col sm:flex-row items-center justify-center gap-3 md:gap-4 relative z-10">
-                    <button onclick="document.getElementById('articulos').scrollIntoView({behavior: 'smooth'})" class="bg-white border-2 border-plm-dark rounded-full px-7 sm:px-8 md:px-10 py-3 md:py-4 text-sm sm:text-base md:text-lg font-bold flex items-center gap-3 hover:translate-x-1 hover:translate-y-1 transition shadow-[4px_4px_0px_0px_rgba(34,34,34,1)]">
-                        Leer el Blog
-                    </button>
-                    <a href="postulate.html" class="bg-plm-pink border-2 border-plm-dark rounded-full px-7 sm:px-8 md:px-10 py-3 md:py-4 text-sm sm:text-base md:text-lg font-bold flex items-center gap-3 hover:translate-x-1 hover:translate-y-1 transition shadow-[4px_4px_0px_0px_rgba(34,34,34,1)]">
+                    <a href="blog.html" class="bg-white/85 backdrop-blur-md border border-plm-dark/15 rounded-full px-7 sm:px-8 md:px-10 py-3 md:py-4 text-sm sm:text-base md:text-lg font-bold flex items-center gap-3 hover:-translate-y-0.5 hover:bg-white hover:border-plm-dark/30 transition duration-200 shadow-[0_10px_28px_-6px_rgba(34,34,34,0.08)]">Leer el Blog</a>
+                    <a href="postulate.html" class="bg-plm-pink/85 backdrop-blur-md border border-plm-dark/15 rounded-full px-7 sm:px-8 md:px-10 py-3 md:py-4 text-sm sm:text-base md:text-lg font-bold flex items-center gap-3 hover:-translate-y-0.5 hover:bg-plm-pink hover:border-plm-dark/30 transition duration-200 shadow-[0_10px_28px_-6px_rgba(244,114,182,0.26)] hover:shadow-[0_16px_34px_-6px_rgba(244,114,182,0.36)]">
                         <span class="w-2.5 h-2.5 rounded-full bg-pink-500 flex-shrink-0"></span> Quiero publicar
                     </a>
                 </div>
             </div>
         </div>
-
-        <div class="bg-plm-green border-b border-plm-dark py-3 overflow-hidden">
-            <div class="animate-marquee whitespace-nowrap text-[11px] font-bold tracking-[0.3em] uppercase items-center">
-                <span class="mx-4">Escribiendo desde el corazón</span> | 
-                <span class="mx-4">Escribiendo desde el corazón</span> | 
-                <span class="mx-4">Escribiendo desde el corazón</span> | 
-                <span class="mx-4">Escribiendo desde el corazón</span> |
-                <span class="mx-4">Escribiendo desde el corazón</span> | 
-                <span class="mx-4">Escribiendo desde el corazón</span>
+        <div class="marquee-wrap bg-white/70 backdrop-blur-md text-plm-dark border-b border-plm-dark/10 py-3" aria-label="Frases de polifonia y últimos artículos">
+            <div class="marquee-mask">
+                <div id="marquee-track" class="marquee-track text-sm">
+                    <div class="marquee-group"><span class="marquee-item marquee-phrase"><span class="marquee-star">✦</span><span>Escribiendo desde el corazón</span></span><span class="marquee-item marquee-phrase"><span class="marquee-star">✦</span><span>Muchas voces, un solo espacio</span></span><span class="marquee-item marquee-phrase"><span class="marquee-star">✦</span><span>Ideas, reflexiones y creatividad</span></span></div>
+                    <div class="marquee-group" aria-hidden="true"><span class="marquee-item marquee-phrase"><span class="marquee-star">✦</span><span>Escribiendo desde el corazón</span></span><span class="marquee-item marquee-phrase"><span class="marquee-star">✦</span><span>Muchas voces, un solo espacio</span></span><span class="marquee-item marquee-phrase"><span class="marquee-star">✦</span><span>Ideas, reflexiones y creatividad</span></span></div>
+                </div>
             </div>
         </div>
 
-        <section id="articulos" class="pt-12 md:pt-20 px-4 md:px-6 text-center bg-white relative">
-            <div class="flex justify-center mb-4 text-plm-dark">
-                <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10"></path>
-                </svg>
-            </div>
-            <h2 class="text-[10px] font-bold tracking-[0.3em] uppercase mb-4 text-gray-500">Últimas Publicaciones</h2>
-            <h3 class="font-serif text-2xl md:text-4xl max-w-2xl mx-auto leading-tight mb-8">
-                Explora los artículos más recientes
-            </h3>
-
-            <div class="relative pb-10 md:pb-8 border-b border-gray-100 mb-8 w-full max-w-4xl mx-auto group">
-                <button id="btn-scroll-left" class="hidden md:flex absolute left-0 top-0 mt-1 z-10 bg-white border border-gray-200 rounded-full w-8 h-8 items-center justify-center text-gray-500 hover:border-plm-dark hover:text-plm-dark transition shadow-[0_0_10px_rgba(255,255,255,0.8)]">
-                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path></svg>
-                </button>
-
-                <div class="absolute right-0 top-0 h-10 w-12 bg-gradient-to-l from-white to-transparent pointer-events-none md:hidden z-10"></div>
-
-                <div id="category-filters" class="flex gap-2 overflow-x-auto hide-scrollbar scroll-smooth px-4 md:px-10 w-full snap-x relative z-0">
-                    </div>
-
-                <button id="btn-scroll-right" class="hidden md:flex absolute right-0 top-0 mt-1 z-10 bg-white border border-gray-200 rounded-full w-8 h-8 items-center justify-center text-gray-500 hover:border-plm-dark hover:text-plm-dark transition shadow-[0_0_10px_rgba(255,255,255,0.8)]">
-                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
-                </button>
-
-                <p class="absolute bottom-2 left-0 right-0 text-center md:hidden pointer-events-none text-[8px] font-bold tracking-[0.2em] uppercase text-gray-400">
-                    ← Deslizá para ver más →
-                </p>
-            </div>
-        </section>
-
-        <section class="p-6 md:p-8 bg-white border-b border-plm-dark">
-            <div id="articles-wrapper" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
-                <div class="skeleton-card h-full w-full flex flex-col border border-gray-200 rounded-xl p-3 md:p-6" style="animation-delay:0s">
-                    <div class="skeleton-shimmer w-full h-32 md:h-48 rounded-lg mb-3 md:mb-4"></div>
-                    <div class="skeleton-shimmer h-2.5 w-16 rounded-full mb-2 md:mb-3"></div>
-                    <div class="skeleton-shimmer h-4 md:h-6 w-4/5 rounded-md mb-2 md:mb-3"></div>
-                    <div class="skeleton-shimmer h-3 w-full rounded-md mb-1.5"></div>
-                    <div class="skeleton-shimmer h-3 w-2/3 rounded-md mb-3 md:mb-4"></div>
-                    <div class="skeleton-shimmer h-3 w-14 rounded-full mt-auto"></div>
+        <section class="px-4 md:px-8 py-14 md:py-20 bg-plm-bg">
+            <div class="max-w-[1200px] mx-auto">
+                <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8 md:mb-10">
+                    <h2 class="reveal font-serif text-3xl md:text-5xl tracking-tight">Lo <span class="hl hl-blue">último</span> que publicamos</h2>
+                    <a href="blog.html" class="font-bold text-sm uppercase tracking-widest border-b border-plm-dark/40 pb-1 self-start sm:self-auto hover:border-plm-dark transition">Ver todos los artículos →</a>
                 </div>
-                <div class="skeleton-card h-full w-full flex flex-col border border-gray-200 rounded-xl p-3 md:p-6" style="animation-delay:0.08s">
-                    <div class="skeleton-shimmer w-full h-32 md:h-48 rounded-lg mb-3 md:mb-4"></div>
-                    <div class="skeleton-shimmer h-2.5 w-16 rounded-full mb-2 md:mb-3"></div>
-                    <div class="skeleton-shimmer h-4 md:h-6 w-4/5 rounded-md mb-2 md:mb-3"></div>
-                    <div class="skeleton-shimmer h-3 w-full rounded-md mb-1.5"></div>
-                    <div class="skeleton-shimmer h-3 w-2/3 rounded-md mb-3 md:mb-4"></div>
-                    <div class="skeleton-shimmer h-3 w-14 rounded-full mt-auto"></div>
-                </div>
-                <div class="skeleton-card h-full w-full flex flex-col border border-gray-200 rounded-xl p-3 md:p-6 hidden lg:flex" style="animation-delay:0.16s">
-                    <div class="skeleton-shimmer w-full h-32 md:h-48 rounded-lg mb-3 md:mb-4"></div>
-                    <div class="skeleton-shimmer h-2.5 w-16 rounded-full mb-2 md:mb-3"></div>
-                    <div class="skeleton-shimmer h-4 md:h-6 w-4/5 rounded-md mb-2 md:mb-3"></div>
-                    <div class="skeleton-shimmer h-3 w-full rounded-md mb-1.5"></div>
-                    <div class="skeleton-shimmer h-3 w-2/3 rounded-md mb-3 md:mb-4"></div>
-                    <div class="skeleton-shimmer h-3 w-14 rounded-full mt-auto"></div>
-                </div>
-            </div>
-            <p id="no-results" class="hidden text-sm text-gray-400 col-span-full text-center py-8">No hay artículos en esta categoría todavía.</p>
-
-            <div id="load-more-wrapper" class="hidden justify-center mt-8 md:mt-10">
-                <button id="load-more-btn" class="bg-plm-dark text-white border-2 border-plm-dark rounded-full px-8 md:px-10 py-3 md:py-4 text-sm md:text-base font-bold flex items-center gap-2 hover:translate-x-1 hover:translate-y-1 transition shadow-[4px_4px_0px_0px_rgba(168,194,146,1)]">
-                    Ver más artículos
-                </button>
-            </div>
-        </section>
-
-   <section id="sobre-mi" class="flex flex-col md:flex-row bg-white border-t border-plm-dark">
-
-            <div class="flex-1 p-8 md:p-12 flex flex-col justify-center items-start order-2 md:order-1">
-                <span class="text-[10px] font-bold tracking-[0.3em] uppercase text-gray-400 mb-6">Sobre la creadora</span>
-                <h2 class="font-serif text-4xl md:text-5xl mb-6">Hola, soy Lula</h2>
-                <p class="text-sm text-gray-600 mb-8 leading-relaxed">
-                    Soy una apasionada por contar historias, crear contenido visual y explorar nuevas ideas. Creé este espacio como un diario digital para compartir mis aprendizajes, proyectos y las pequeñas cosas que me inspiran cada día. Con una visión única, decidí dar vida a Polifonía, un proyecto que celebra la diversidad de expresiones y la belleza de las múltiples voces que conforman un todo.
-                </p>
-
-                <div class="flex flex-wrap items-center gap-4 mb-8">
-                    <a href="https://wa.me/3735530399" target="_blank"
-                       class="border border-plm-dark rounded-full px-6 py-3 text-sm font-bold flex items-center gap-2 hover:bg-plm-blue transition">
-                       Contactar
-                    </a>
-                    
-                    <a href="https://www.instagram.com/polifonia.ok/" target="_blank"
-                       class="border border-plm-dark rounded-full px-6 py-3 text-sm font-bold flex items-center gap-2 hover:bg-plm-pink transition">
-                       <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-                           <rect width="14" height="14" x="5" y="5" rx="4"></rect>
-                           <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"></path>
-                           <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
-                       </svg>
-                       Instagram
-                    </a>
-                </div>
-
-                <div class="w-full border-t border-gray-200 pt-6">
-                    <span class="text-[10px] font-bold tracking-[0.3em] uppercase text-gray-400 mb-4 block">Participantes</span>
-                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-
-                          <div class="flex flex-col items-center text-center gap-2 bg-white border border-gray-200 rounded-2xl p-3 hover:border-plm-dark hover:shadow-sm transition">
-                            <img src="https://res.cloudinary.com/dl2tftoum/image/upload/v1782416503/rtrojokgeotydrazdeti.webp" alt="" class="w-14 h-14 rounded-full object-cover border-2 border-plm-dark">
-                            <div>
-                                <p class="text-xs font-bold text-plm-dark leading-tight">Ludmila Canteros</p>
-                                <p class="text-[9px] font-bold uppercase tracking-widest text-gray-400 mt-0.5">Aporta en</p>
-                                <p class="text-[10px] font-bold text-plm-green">Cualquier tema</p>
-                            </div>
-                        </div>
-
-                        <div class="flex flex-col items-center text-center gap-2 bg-white border border-gray-200 rounded-2xl p-3 hover:border-plm-dark hover:shadow-sm transition">
-                            <img src="https://res.cloudinary.com/dl2tftoum/image/upload/v1776711885/bcvmmsvbiky6fwqlpf9z.webp" alt="Jemima Villalba" class="w-14 h-14 rounded-full object-cover border-2 border-plm-dark">
-                            <div>
-                                <p class="text-xs font-bold text-plm-dark leading-tight">Jemima Villalba</p>
-                                <p class="text-[9px] font-bold uppercase tracking-widest text-gray-400 mt-0.5">Aporta en</p>
-                                <p class="text-[10px] font-bold text-plm-green">Maquillaje</p>
-                            </div>
-                        </div>
-
-                        <div class="flex flex-col items-center text-center gap-2 bg-white border border-gray-200 rounded-2xl p-3 hover:border-plm-dark hover:shadow-sm transition">
-                            <img src="https://res.cloudinary.com/dl2tftoum/image/upload/v1776713389/ik6fsdfulzgrwuf6x5n3.webp" alt="Dafne Kowalczuk" class="w-14 h-14 rounded-full object-cover border-2 border-plm-dark">
-                            <div>
-                                <p class="text-xs font-bold text-plm-dark leading-tight">Dafne Kowalczuk</p>
-                                <p class="text-[9px] font-bold uppercase tracking-widest text-gray-400 mt-0.5">Aporta en</p>
-                                <p class="text-[10px] font-bold text-orange-400">Poesía</p>
-                            </div>
-                        </div>
-                        <div class="flex flex-col items-center text-center gap-2 bg-white border border-gray-200 rounded-2xl p-3 hover:border-plm-dark hover:shadow-sm transition">
-                            <img src="https://res.cloudinary.com/dl2tftoum/image/upload/v1778219822/vyjmcolfcriygnfjuews.webp" alt="" class="w-14 h-14 rounded-full object-cover border-2 border-plm-dark">
-                            <div>
-                                <p class="text-xs font-bold text-plm-dark leading-tight">Rosemarie Fenske</p>
-                                <p class="text-[9px] font-bold uppercase tracking-widest text-gray-400 mt-0.5">Aporta en</p>
-                                <p class="text-[10px] font-bold bg-red-50">Salud Mental</p>
-                            </div>
-                        </div>
-                           <div class="flex flex-col items-center text-center gap-2 bg-white border border-gray-200 rounded-2xl p-3 hover:border-plm-dark hover:shadow-sm transition">
-                            <img src="https://res.cloudinary.com/dl2tftoum/image/upload/v1778220045/ni7trkz6jcttpbncf2ks.webp" alt="" class="w-14 h-14 rounded-full object-cover border-2 border-plm-dark">
-                            <div>
-                                <p class="text-xs font-bold text-plm-dark leading-tight">Veronica Avalos</p>
-                                <p class="text-[9px] font-bold uppercase tracking-widest text-gray-400 mt-0.5">Aporta en</p>
-                                <p class="text-[10px] font-bold bg-red-50">Ciencias sociales</p>
-                            </div>
-                        </div>
-                        <div class="flex flex-col items-center text-center gap-2 bg-white border border-gray-200 rounded-2xl p-3 hover:border-plm-dark hover:shadow-sm transition">
-                            <img src="https://res.cloudinary.com/dl2tftoum/image/upload/v1776650983/tzblzqwlvilxbcxk9nj3.webp" alt="Martin Bazan" class="w-14 h-14 rounded-full object-cover border-2 border-plm-dark">
-                            <div>
-                                <p class="text-xs font-bold text-plm-dark leading-tight">Martin Bazan</p>
-                                <p class="text-[9px] font-bold uppercase tracking-widest text-gray-400 mt-0.5">Aporta en</p>
-                                <p class="text-[10px] font-bold text-plm-green">Cine</p>
-                            </div>
-                        </div>
-
-                        <div class="flex flex-col items-center text-center gap-2 bg-white border border-gray-200 rounded-2xl p-3 hover:border-plm-dark hover:shadow-sm transition">
-                            <img src="https://res.cloudinary.com/dl2tftoum/image/upload/v1776650875/io7j1clyijgnrfhk7lhv.webp" alt="Xavier Ledesma" class="w-14 h-14 rounded-full object-cover border-2 border-plm-dark">
-                            <div>
-                                <p class="text-xs font-bold text-plm-dark leading-tight">Xavier Ledesma</p>
-                                <p class="text-[9px] font-bold uppercase tracking-widest text-gray-400 mt-0.5">Aporta en</p>
-                                <p class="text-[10px] font-bold text-plm-blue">Emprendedurismo</p>
-                            </div>
-                        </div>
-
-                        <div class="flex flex-col items-center text-center gap-2 bg-white border border-gray-200 rounded-2xl p-3 hover:border-plm-dark hover:shadow-sm transition">
-                            <img src="https://res.cloudinary.com/dl2tftoum/image/upload/v1776650535/kbtyqjjov385yvpveqkq.webp" alt="Leonel Galazzo" class="w-14 h-14 rounded-full object-cover border-2 border-plm-dark">
-                            <div>
-                                <p class="text-xs font-bold text-plm-dark leading-tight">Leonel Galazzo</p>
-                                <p class="text-[9px] font-bold uppercase tracking-widest text-gray-400 mt-0.5">Aporta en</p>
-                                <p class="text-[10px] font-bold text-amber-500">Fútbol e Informática</p>
-                            </div>
-                        </div>
-
-                        <div class="flex flex-col items-center text-center gap-2 bg-white border border-gray-200 rounded-2xl p-3 hover:border-plm-dark hover:shadow-sm transition">
-                            <img src="https://res.cloudinary.com/dl2tftoum/image/upload/v1778219705/ldd2ny8jmg8kc1owngbi.webp" alt="" class="w-14 h-14 rounded-full object-cover border-2 border-plm-dark">
-                            <div>
-                                <p class="text-xs font-bold text-plm-dark leading-tight">Enzo Ponce</p>
-                                <p class="text-[9px] font-bold uppercase tracking-widest text-gray-400 mt-0.5">Aporta en</p>
-                                <p class="text-[10px] font-bold bg-indigo-50">Diseño Gráfico y Redes Sociales</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="flex-1 bg-plm-pink border-b md:border-b-0 md:border-l border-plm-dark flex items-center justify-center order-1 md:order-2 py-10 md:py-0 px-8 md:px-0 min-h-[360px] md:min-h-0">
-                <div class="relative flex items-center justify-center w-full h-full">
-
-                    <div class="absolute inset-0 opacity-20"
-                         style="background-image: radial-gradient(circle, #222 1px, transparent 1px); background-size: 18px 18px;">
-                    </div>
-
-                    <div class="absolute w-[220px] h-[270px] md:w-[260px] md:h-[320px] bg-plm-dark rounded-2xl"
-                         style="top: calc(50% - 135px + 8px); left: calc(50% - 110px + 8px);">
-                    </div>
-                    <div class="relative w-[220px] h-[270px] md:w-[260px] md:h-[320px] border-2 border-plm-dark rounded-2xl overflow-hidden shadow-lg z-10 flex-shrink-0">
-                        <img src="pequeña.jpeg" alt="Lula, autora de polifonia"
-                             class="w-full h-full object-cover grayscale hover:grayscale-0 transition duration-700">
-                    </div>
-
-                    <div class="absolute z-20 bg-plm-green border border-plm-dark rounded-full w-10 h-10 flex items-center justify-center shadow-sm"
-                         style="top: calc(50% - 135px - 16px); left: calc(50% - 110px - 16px);">
-                        <svg width="18" height="18" fill="none" stroke="#222" stroke-width="1.5" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"></path>
-                        </svg>
-                    </div>
-
-                    <div class="absolute z-20 bg-white border border-plm-dark rounded-full px-3 py-1 text-[9px] font-bold uppercase tracking-widest shadow-sm whitespace-nowrap"
-                         style="bottom: calc(50% - 135px - 14px); right: calc(50% - 110px - 20px);">
-                        ✦ polifonia
-                    </div>
-
+                <div id="latest" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6"></div>
+                <div id="topics-wrap" class="hidden mt-10 md:mt-12 flex-wrap items-center gap-2">
+                    <span class="text-sm text-gray-500 mr-2">Explorá por tema:</span>
+                    <div id="topics" class="flex flex-wrap gap-2"></div>
                 </div>
             </div>
         </section>
 
-    </div>
+        <section class="bg-white border-y border-plm-dark/10">
+            <div class="max-w-[1200px] mx-auto px-6 md:px-12 py-14 md:py-20 grid md:grid-cols-2 gap-10 items-center">
+                <div class="reveal">
+                    <h2 class="font-serif text-3xl md:text-5xl tracking-tight mb-5">Un blog colectivo, <span class="hl hl-pink">muchas voces</span></h2>
+                    <p class="text-sm md:text-base text-gray-600 leading-relaxed mb-7 max-w-md">Polifonía nació como un diario digital de Lula y hoy reúne a personas que escriben sobre lo que las apasiona: poesía, cine, salud mental, emprendimiento y más.</p>
+                    <div class="flex flex-wrap gap-3">
+                        <a href="nosotros.html" class="bg-white/80 border border-plm-dark/15 rounded-full px-6 py-3 text-sm font-bold hover:-translate-y-0.5 hover:bg-plm-blue/70 transition duration-200">Conocer al equipo</a>
+                    </div>
+                </div>
+                <div id="voices" class="flex flex-wrap justify-center md:justify-end gap-3"></div>
+            </div>
+        </section>
+
+        <section class="bg-plm-pink/45 border-b border-plm-dark/10">
+            <div class="max-w-[1200px] mx-auto px-6 md:px-12 py-12 md:py-16 flex flex-col md:flex-row md:items-center md:justify-between gap-6 text-center md:text-left">
+                <div>
+                    <h2 class="font-serif text-3xl md:text-4xl tracking-tight mb-2">¿Tenés algo para contar?</h2>
+                    <p class="text-sm md:text-base text-gray-700">Postulate y sumá tu voz a polifonía.</p>
+                </div>
+                <a href="postulate.html" class="self-center bg-plm-dark text-white rounded-full px-8 py-3.5 text-sm md:text-base font-bold hover:-translate-y-0.5 transition duration-200 shadow-[0_12px_28px_-6px_rgba(34,34,34,0.28)]">Quiero publicar</a>
+            </div>
+        </section>
+
+    <site-footer></site-footer>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="common.js"></script>
     <script src="index.js"></script>
 </body>
 </html>
