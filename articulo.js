@@ -1,51 +1,24 @@
 // articulo.js
-const supabaseUrl = 'https://gwtjajhssvaxnlbycdtx.supabase.co';
-const supabaseKey = 'sb_publishable_qb7kHS1lsN7X_aF4TBfqCA_3Yq2dEoz';
-const supabaseClient = window.supabase.createClient(supabaseUrl, supabaseKey);
-
 let currentReplyToId = null;
 const COMMENTS_PAGE_SIZE = 3;
-
-const CATEGORY_PALETTE = [
-    { id: 'pink',    hex: '#fce7f3', text: 'text-pink-500'    },
-    { id: 'rose',    hex: '#ffe4e6', text: 'text-rose-500'    },
-    { id: 'fuchsia', hex: '#fae8ff', text: 'text-fuchsia-500' },
-    { id: 'purple',  hex: '#f3e8ff', text: 'text-purple-500'  },
-    { id: 'violet',  hex: '#ede9fe', text: 'text-violet-500'  },
-    { id: 'indigo',  hex: '#e0e7ff', text: 'text-indigo-500'  },
-    { id: 'blue',    hex: '#dbeafe', text: 'text-blue-500'    },
-    { id: 'sky',     hex: '#e0f2fe', text: 'text-sky-500'     },
-    { id: 'cyan',    hex: '#cffafe', text: 'text-cyan-600'    },
-    { id: 'teal',    hex: '#ccfbf1', text: 'text-teal-600'    },
-    { id: 'emerald', hex: '#d1fae5', text: 'text-emerald-600' },
-    { id: 'green',   hex: '#dcfce7', text: 'text-green-600'   },
-    { id: 'lime',    hex: '#f7fee7', text: 'text-lime-600'    },
-    { id: 'yellow',  hex: '#fefce8', text: 'text-yellow-600'  },
-    { id: 'amber',   hex: '#fffbeb', text: 'text-amber-600'   },
-    { id: 'orange',  hex: '#fff7ed', text: 'text-orange-600'  },
-    { id: 'red',     hex: '#fef2f2', text: 'text-red-500'     },
-    { id: 'stone',   hex: '#f5f5f4', text: 'text-stone-500'   },
-    { id: 'zinc',    hex: '#f4f4f5', text: 'text-zinc-500'    },
-    { id: 'gray',    hex: '#f9fafb', text: 'text-gray-500'    },
-];
-
-function getCategoryStyle(colorId) {
-    return CATEGORY_PALETTE.find(c => c.id === colorId) || CATEGORY_PALETTE[8];
-}
 
 function initLightbox() {
     const lightbox = document.getElementById('lightbox');
     const lbImg    = document.getElementById('lightbox-img');
     const lbClose  = document.getElementById('lightbox-close');
 
+    let lastFocus = null;
     function openLightbox(src, alt) {
+        lastFocus = document.activeElement;
         lbImg.src = src; lbImg.alt = alt || '';
         lightbox.classList.add('active');
         document.body.style.overflow = 'hidden';
+        lbClose.focus();
     }
     function closeLightbox() {
         lightbox.classList.remove('active');
         document.body.style.overflow = '';
+        if (lastFocus && lastFocus.focus) lastFocus.focus();
         setTimeout(() => { lbImg.src = ''; }, 300);
     }
     lbClose.addEventListener('click', closeLightbox);
@@ -69,20 +42,18 @@ window.setReplyTo = function(parentId, authorName) {
 };
 
 function buildCommentHTML(c, isReply = false) {
-    const initials = c.author_name.split(' ').map(w => w[0] || '').join('').toUpperCase().slice(0, 2);
+    const initials = esc(String(c.author_name || '?').split(' ').map(w => w[0] || '').join('').toUpperCase().slice(0, 2));
     const date = new Date(c.created_at).toLocaleDateString('es-AR', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-    const safeContent = c.content.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     const targetParentId = isReply ? c.parent_id : c.id;
-    const escapedName = c.author_name.replace(/'/g, "\\'");
 
-    return `<div class="comment-card ${isReply ? 'bg-gray-50 border-none shadow-sm' : ''}">
+    return `<div class="comment-card ${isReply ? '!bg-plm-bg/85 !shadow-none' : ''}">
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap;">
-            <div class="comment-avatar" style="${isReply ? 'width:24px;height:24px;font-size:9px;' : ''}">${initials}</div>
-            <span style="font-size:11px;font-weight:700;color:#222;">${c.author_name}</span>
-            <span style="font-size:10px;color:#9ca3af;margin-left:auto;">${date}</span>
+            <div class="comment-avatar" style="${isReply ? 'width:26px;height:26px;font-size:9px;' : ''}">${initials}</div>
+            <span style="font-size:11px;font-weight:700;color:#222;">${esc(c.author_name)}</span>
+            <span style="font-size:10px;color:#9ca3af;margin-left:auto;">${esc(date)}</span>
         </div>
-        <p style="font-size:13px;color:#4b5563;line-height:1.65;margin:0;margin-bottom:8px;word-break:break-word;">${safeContent}</p>
-        <button onclick="window.setReplyTo('${targetParentId}', '${escapedName}')" class="text-[10px] font-bold text-gray-400 hover:text-plm-dark uppercase tracking-widest transition">Responder</button>
+        <p style="font-size:13px;color:#4b5563;line-height:1.65;margin:0;margin-bottom:8px;word-break:break-word;">${esc(c.content)}</p>
+        <button type="button" data-reply="${esc(targetParentId)}" data-name="${esc(c.author_name)}" class="reply-btn text-[10px] font-bold text-gray-400 hover:text-plm-dark uppercase tracking-widest transition">Responder</button>
     </div>`;
 }
 
@@ -124,7 +95,7 @@ async function loadComments(articleId) {
             let html = buildCommentHTML(main, false);
             const childReplies = replies.filter(r => r.parent_id === main.id);
             if (childReplies.length > 0) {
-                html += `<div class="ml-4 md:ml-10 border-l-2 border-gray-100 pl-3 md:pl-4 mt-3 space-y-3">`;
+                html += `<div class="ml-4 md:ml-10 border-l-2 border-plm-dark/10 pl-3 md:pl-4 mt-3 space-y-3">`;
                 html += childReplies.map(r => buildCommentHTML(r, true)).join('');
                 html += `</div>`;
             }
@@ -151,6 +122,10 @@ async function loadComments(articleId) {
 }
 
 function setupCommentForm(articleId) {
+    document.getElementById('comments-list').addEventListener('click', (e) => {
+        const b = e.target.closest('.reply-btn');
+        if (b) window.setReplyTo(b.dataset.reply, b.dataset.name);
+    });
     const btn            = document.getElementById('comment-submit');
     const feedback       = document.getElementById('comment-feedback');
     const cancelReplyBtn = document.getElementById('cancel-reply');
@@ -162,7 +137,7 @@ function setupCommentForm(articleId) {
 
     function showFeedback(msg, isError) {
         feedback.textContent = msg;
-        feedback.className = `text-[10px] ${isError ? 'text-red-400' : 'text-green-500'}`;
+        feedback.className = `text-[10px] font-medium ${isError ? 'text-red-500' : 'text-emerald-600'}`;
         feedback.classList.remove('hidden');
     }
 
@@ -170,13 +145,20 @@ function setupCommentForm(articleId) {
         const author  = document.getElementById('comment-author').value.trim();
         const content = document.getElementById('comment-content').value.trim();
         if (!author || !content) { showFeedback('Completá tu nombre y comentario.', true); return; }
+        // Anti-spam: campo trampa (los bots lo completan) + espera de 30 s entre comentarios
+        if (document.getElementById('comment-website').value) { showFeedback('¡Comentario publicado!', false); return; }
+        try {
+            if (Date.now() - (+localStorage.getItem('plm_last_comment') || 0) < 30000) {
+                showFeedback('Esperá unos segundos antes de comentar de nuevo.', true); return;
+            }
+        } catch (_) {}
 
         btn.disabled = true; btn.textContent = 'Publicando...'; feedback.classList.add('hidden');
 
         const payload = {
             article_id: articleId,
-            author_name: author,
-            content: content,
+            author_name: author.slice(0, 60),
+            content: content.slice(0, 1000),
             parent_id: currentReplyToId
         };
 
@@ -189,6 +171,7 @@ function setupCommentForm(articleId) {
             document.getElementById('comment-content').value = '';
             currentReplyToId = null;
             document.getElementById('reply-indicator').classList.add('hidden');
+            try { localStorage.setItem('plm_last_comment', Date.now()); } catch (_) {}
             showFeedback('¡Comentario publicado!', false);
             await loadComments(articleId);
         }
@@ -254,14 +237,10 @@ function setupShareButton() {
 
 // -----------------------------------------------------------------------
 // PAGINADO EN PARTES
-// El contenido largo se divide en partes. Cada parte se lee con scroll
-// normal de la página; al llegar al final aparece "Página X de Y" con un
-// botón "Siguiente" que carga la continuación (sin cuadros ni scroll interno).
 // -----------------------------------------------------------------------
-let readerPages = [];       // array de arrays de nodos DOM (una entrada por página)
+let readerPages = [];
 let readerCurrentIndex = 0;
 
-// Alto aproximado de lectura por parte (un poco más que una pantalla completa)
 function getReaderTargetHeight() {
     return Math.max(700, Math.min(1600, Math.round(window.innerHeight * 1.2)));
 }
@@ -277,8 +256,6 @@ function waitForImages(container) {
     }));
 }
 
-// Agrupa los nodos hijos del contenedor (ya insertados y medibles en el DOM)
-// en bloques que no superen el alto objetivo, sin romper ninguna etiqueta.
 function groupNodesIntoPages(sourceNodes) {
     const targetHeight = getReaderTargetHeight();
 
@@ -308,28 +285,26 @@ function groupNodesIntoPages(sourceNodes) {
     return pages.length ? pages : [sourceNodes];
 }
 
+let readerFull = false;
+
 function renderReaderPage(idx) {
-    const container = document.getElementById('article-content');
-    const controls  = document.getElementById('reader-controls');
-    const pageLabel = document.getElementById('reader-page-label');
-    const prevBtn   = document.getElementById('reader-prev');
-    const nextBtn   = document.getElementById('reader-next');
+    const $ = id => document.getElementById(id);
+    const container = $('article-content'), controls = $('reader-controls');
+    const nextBtn = $('reader-next'), toggle = $('reader-toggle');
 
     readerCurrentIndex = Math.max(0, Math.min(readerPages.length - 1, idx));
     container.innerHTML = '';
-    readerPages[readerCurrentIndex].forEach(n => container.appendChild(n));
+    (readerFull ? readerPages.flat() : readerPages[readerCurrentIndex]).forEach(n => container.appendChild(n));
 
-    if (readerPages.length <= 1) {
-        controls.classList.add('hidden');
-        controls.classList.remove('flex');
-        return;
-    }
+    const multi = readerPages.length > 1;
+    controls.classList.toggle('hidden', !multi || readerFull);
+    controls.classList.toggle('flex', multi && !readerFull);
+    $('reader-toggle-wrap').classList.toggle('hidden', !multi);
+    toggle.textContent = readerFull ? 'Leer por páginas' : 'Ver artículo completo';
+    if (!multi || readerFull) return;
 
-    controls.classList.remove('hidden');
-    controls.classList.add('flex');
-    pageLabel.textContent = `Página ${readerCurrentIndex + 1} de ${readerPages.length}`;
-    prevBtn.classList.toggle('invisible', readerCurrentIndex === 0);
-
+    $('reader-page-label').textContent = `Página ${readerCurrentIndex + 1} de ${readerPages.length}`;
+    $('reader-prev').classList.toggle('invisible', readerCurrentIndex === 0);
     const isLast = readerCurrentIndex === readerPages.length - 1;
     nextBtn.textContent = isLast ? 'Fin del artículo' : 'Siguiente →';
     nextBtn.disabled = isLast;
@@ -337,24 +312,17 @@ function renderReaderPage(idx) {
 
 function goToReaderPage(idx) {
     renderReaderPage(idx);
-    // Esperamos dos frames para que el navegador termine de acomodar el
-    // nuevo contenido (layout + paint) antes de medir dónde hacer scroll.
-    // Así evitamos que el scroll "smooth" arranque con una medición vieja
-    // y termine mostrando el texto corrido hacia abajo.
-    requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-            const el = document.getElementById('article-content');
-            if (!el) return;
-            const targetTop = el.getBoundingClientRect().top + window.scrollY - 16;
-            window.scrollTo({ top: Math.max(targetTop, 0), behavior: 'smooth' });
-        });
-    });
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+        const el = document.getElementById('article-content');
+        if (!el) return;
+        window.scrollTo({ top: Math.max(el.getBoundingClientRect().top + window.scrollY - 90, 0), behavior: 'smooth' });
+    }));
 }
 
 function paginateReader() {
     const container = document.getElementById('article-content');
-    const prevBtn    = document.getElementById('reader-prev');
-    const nextBtn    = document.getElementById('reader-next');
+    const prevBtn   = document.getElementById('reader-prev');
+    const nextBtn   = document.getElementById('reader-next');
     if (!container) return;
 
     const sourceNodes = Array.from(container.childNodes);
@@ -367,24 +335,59 @@ function paginateReader() {
 
     prevBtn.onclick = () => goToReaderPage(readerCurrentIndex - 1);
     nextBtn.onclick = () => goToReaderPage(readerCurrentIndex + 1);
+    document.getElementById('reader-toggle').onclick = () => { readerFull = !readerFull; goToReaderPage(readerCurrentIndex); };
 }
 
-// Si cambia el tamaño de la ventana, volvemos a medir y agrupar
-// (usamos los nodos ya generados en readerPages, no se pierde contenido)
 let reflowTimeout;
 window.addEventListener('resize', () => {
     clearTimeout(reflowTimeout);
     reflowTimeout = setTimeout(() => {
-        if (!readerPages.length) return;
+        if (!readerPages.length || readerFull) return;
         const container = document.getElementById('article-content');
-        if (!container) return;
+        const firstNode = readerPages[readerCurrentIndex][0];
         const allNodes = readerPages.flat();
         container.innerHTML = '';
         allNodes.forEach(n => container.appendChild(n));
         readerPages = groupNodesIntoPages(allNodes);
-        renderReaderPage(0);
+        renderReaderPage(Math.max(0, readerPages.findIndex(p => p.includes(firstNode))));
     }, 300);
 });
+
+// Limpia el HTML del artículo: sin scripts, sin eventos on*, sin javascript:
+function sanitizeArticleHTML(html) {
+    const tpl = document.createElement('template');
+    tpl.innerHTML = html || '';
+    tpl.content.querySelectorAll('script,object,embed,form,link,meta,base').forEach(n => n.remove());
+    tpl.content.querySelectorAll('*').forEach(el => {
+        [...el.attributes].forEach(at => {
+            const v = at.value.trim().toLowerCase();
+            if (at.name.startsWith('on') || ((at.name === 'href' || at.name === 'src') && v.startsWith('javascript:'))) el.removeAttribute(at.name);
+        });
+    });
+    return tpl.innerHTML;
+}
+
+// "Seguí leyendo": misma categoría primero, completa con los más nuevos
+async function loadRelated(article) {
+    try {
+        const { articles } = await loadBlogData();
+        const others = articles.filter(a => a.slug !== article.slug);
+        const pick = [...others.filter(a => a.category === article.category), ...others.filter(a => a.category !== article.category)].slice(0, 3);
+        if (!pick.length) return;
+        document.getElementById('related').innerHTML = pick.map((a, i) => buildCardHTML(a, i * 70, true)).join('');
+        document.getElementById('related-section').classList.remove('hidden');
+    } catch (e) { console.error('Error cargando relacionados:', e); }
+}
+
+// Barra de progreso de lectura
+function initReadProgress() {
+    const bar = document.getElementById('read-progress'), art = document.querySelector('article');
+    if (!bar || !art) return;
+    window.addEventListener('scroll', () => {
+        const r = art.getBoundingClientRect(), total = r.height - window.innerHeight;
+        bar.style.width = total > 0 ? Math.min(100, Math.max(0, -r.top / total * 100)) + '%' : '0';
+    }, { passive: true });
+}
 
 document.addEventListener('DOMContentLoaded', async () => {
     const urlParams       = new URLSearchParams(window.location.search);
@@ -402,7 +405,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     if (!slugParam) {
         document.getElementById('article-title').textContent = 'Artículo no encontrado';
-        document.getElementById('article-content').innerHTML = '<p>No se especificó ningún artículo en la URL.</p>';
+        document.getElementById('article-content').innerHTML = '<p>No se especificó ningún artículo en la URL.</p><p class="mt-4"><a href="blog.html" class="font-bold">← Volver al blog</a></p>';
         document.getElementById('article-image').parentElement.classList.add('hidden');
         showContent(); return;
     }
@@ -415,13 +418,13 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (artRes.error) throw artRes.error;
 
         const article    = artRes.data;
-        const articleId  = article.id; // lo usamos para comentarios y realtime
+        const articleId  = article.id;
         const categories = catRes.data || [];
         const catData    = categories.find(c => c.name === article.category);
         const style      = getCategoryStyle(catData?.color_id);
 
         // ── Tiempo real (WebSockets) ──────────────────────
-        supabaseClient.channel('realtime-comments')
+        supabaseClient.channel('comments-' + articleId)
             .on('postgres_changes',
                 { event: 'INSERT', schema: 'public', table: 'comments', filter: `article_id=eq.${articleId}` },
                 () => { loadComments(articleId); }
@@ -430,11 +433,19 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         // ── Título de pestaña ─────────────────────────────
         document.title = `${article.title} | polifonia`;
+        const plain = (article.excerpt || '').trim();
+        const setMeta = (sel, val) => { const m = document.querySelector(sel); if (m && val) m.setAttribute('content', val); };
+        setMeta('meta[name="description"]', plain);
+        setMeta('meta[property="og:title"]', article.title);
+        setMeta('meta[property="og:description"]', plain);
+        if (article.cover_image_url && article.cover_image_url !== 'null') {
+            const og = document.createElement('meta'); og.setAttribute('property', 'og:image'); og.content = article.cover_image_url; document.head.appendChild(og);
+        }
 
         document.getElementById('article-title').textContent = article.title;
 
         const contentContainer = document.getElementById('article-content');
-        contentContainer.innerHTML = article.content;
+        contentContainer.innerHTML = sanitizeArticleHTML(article.content);
 
         // Convertir enlaces de YouTube/Vimeo en iframes
         contentContainer.querySelectorAll('a').forEach(link => {
@@ -462,12 +473,17 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         const catEl = document.getElementById('article-category');
         catEl.textContent = article.category;
-        catEl.className = `text-[10px] font-bold ${style.text} uppercase tracking-widest mb-2 block`;
+        catEl.href = 'blog.html?cat=' + encodeURIComponent(article.category);
+        const crumb = document.getElementById('crumb-cat');
+        crumb.textContent = article.category; crumb.href = catEl.href;
+        crumb.classList.remove('hidden'); document.getElementById('crumb-sep').classList.remove('hidden');
+        catEl.className = `inline-block text-[10px] font-bold ${style.text} uppercase tracking-widest bg-white/90 border border-plm-dark/10 rounded-full px-3 py-1 shadow-sm`;
 
         const authorEl     = document.getElementById('article-author');
         const authorNameEl = document.getElementById('article-author-name');
         if (article.author && article.author.trim() !== '') {
             authorNameEl.textContent = article.author;
+            authorNameEl.href = 'blog.html?q=' + encodeURIComponent(article.author);
             authorEl.style.display   = 'inline-flex';
             authorEl.classList.remove('hidden');
         }
@@ -483,7 +499,14 @@ document.addEventListener('DOMContentLoaded', async () => {
             imgContainer.classList.add('hidden');
         }
 
+        // Fecha y tiempo de lectura (antes de paginar, con el texto completo)
+        const words = contentContainer.textContent.trim().split(/\s+/).filter(Boolean).length;
+        const when = article.created_at ? new Date(article.created_at).toLocaleDateString('es-AR', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+        document.getElementById('article-meta').textContent = [when, `${Math.max(1, Math.round(words / 200))} min de lectura`].filter(Boolean).join('  ·  ');
+
         showContent();
+        initReadProgress();
+        loadRelated(article);
         await waitForImages(contentContainer);
         paginateReader();
         await loadComments(articleId);
@@ -493,7 +516,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     } catch (error) {
         console.error('Error cargando el artículo:', error);
         document.getElementById('article-title').textContent = 'Artículo no encontrado';
-        document.getElementById('article-content').innerHTML = '<p>Lo sentimos, no pudimos encontrar esta publicación o fue eliminada.</p>';
+        document.getElementById('article-content').innerHTML = '<p>Lo sentimos, no pudimos encontrar esta publicación o fue eliminada.</p><p class="mt-4"><a href="blog.html" class="font-bold">← Volver al blog</a></p>';
         document.getElementById('article-image').parentElement.classList.add('hidden');
         showContent();
     }
